@@ -1,25 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <!-- <script>document.write('<script src="http://' + (location.host || 'localhost').split(':')[0] + ':35729/livereload.js?snipver=1"></' + 'script>')</script>-->
-
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="Scott Ensel Resume">
 
-        <link rel="stylesheet" type="text/css" href="vendors/css/normalize.css">
-        <link rel="stylesheet" type="text/css" href="vendors/css/grid.css">
-        <link rel="stylesheet" type="text/css" href="vendors/css/ionicons.min.css">
-        <link rel="stylesheet" type="text/css" href="vendors/css/animate.css">
-        <link rel="stylesheet" type="text/css" href="resources/css/style.css">
-        <link rel="stylesheet" type="text/css" href="resources/css/queries.css">
-        <link href='http://fonts.googleapis.com/css?family=Lato:100,300,400,300italic' rel='stylesheet' type='text/css'>
+        <!-- Applies the saved dark/light choice before anything is drawn -->
+        <script>document.documentElement.className='js';try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+        <!-- Fetches the hero photo right away, in the size this screen needs (same sizes as in style.css) -->
+        <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 850px)" href="resources/img/web/IMG_9183-1280.avif">
+        <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 851px) and (max-width: 1920px) and (max-resolution: 1.49dppx)" href="resources/img/web/IMG_9183-1920.avif">
+        <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 1921px) and (max-width: 2880px) and (max-resolution: 1.49dppx), (min-width: 851px) and (max-width: 1920px) and (min-resolution: 1.5dppx)" href="resources/img/web/IMG_9183-2880.avif">
+        <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 2881px), (min-width: 1921px) and (min-resolution: 1.5dppx)" href="resources/img/web/IMG_9183-3840.avif">
+
+        <link rel="stylesheet" href="resources/css/style.css">
+        <script src="resources/js/script.js" defer></script>
         <title>Scott R. Ensel | Neural Engineer</title>
 
     </head>
     <body>
         <header>
-            <div class="hero-image">
+            <div class="hero-image photo-bg">
             <div class="photo-caption">Lagos, Portugal</div>
             <nav>
                 <div class="row">
@@ -60,7 +62,10 @@
                 <div class="col span-1-of-2">
                     <figure class="myphoto">
 
-                        <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/profile_pic.jpeg" alt="My Picture">
+                        <picture>
+                            <source type="image/avif" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 42vw, 480px" srcset="resources/img/web/profile_pic-458.avif 458w, resources/img/web/profile_pic-764.avif 764w, resources/img/web/profile_pic-1222.avif 1222w">
+                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/profile_pic-764.webp" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 42vw, 480px" srcset="resources/img/web/profile_pic-458.webp 458w, resources/img/web/profile_pic-764.webp 764w, resources/img/web/profile_pic-1222.webp 1222w" width="1222" height="1230" loading="lazy" decoding="async" alt="Portrait of Scott Ensel">
+                        </picture>
 
                     </figure>
                 </div>
@@ -118,25 +123,37 @@
                 <li>
                     <figure class="meal-photo">
                         <div class="photo-caption">Chefchaouen, Morocco</div>
-                        <img style ='height: 100%; width: 100%; object-fit: contain' src="resources/img/IMG_8203.jpg" alt="bluecity">
+                        <picture>
+                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_8203-400.avif 400w, resources/img/web/IMG_8203-800.avif 800w, resources/img/web/IMG_8203-1280.avif 1280w">
+                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_8203-800.webp" sizes="33vw" srcset="resources/img/web/IMG_8203-400.webp 400w, resources/img/web/IMG_8203-800.webp 800w, resources/img/web/IMG_8203-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Blue and white houses on a hillside in Chefchaouen, Morocco">
+                        </picture>
                     </figure>
                 </li>
                 <li>
                     <figure class="meal-photo">
                         <div class="photo-caption">Budapest, Hungary</div>
-                        <img  style ='height: 100%; width: 100%; object-fit: contain' src="resources/img/IMG_0021.jpg" alt="palace">
+                        <picture>
+                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_0021-400.avif 400w, resources/img/web/IMG_0021-800.avif 800w, resources/img/web/IMG_0021-1280.avif 1280w">
+                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_0021-800.webp" sizes="33vw" srcset="resources/img/web/IMG_0021-400.webp 400w, resources/img/web/IMG_0021-800.webp 800w, resources/img/web/IMG_0021-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Hungarian Parliament Building in Budapest lit up at night across the Danube">
+                        </picture>
                     </figure>
                 </li>
                 <li>
                     <figure class="meal-photo">
                         <div class="photo-caption">Chamonix, France</div>
-                        <img  style ='height: 100%; width: 100%; object-fit: contain' src="resources/img/IMG_8365.jpg" alt="mountain">
+                        <picture>
+                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_8365-400.avif 400w, resources/img/web/IMG_8365-800.avif 800w, resources/img/web/IMG_8365-1280.avif 1280w">
+                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_8365-800.webp" sizes="33vw" srcset="resources/img/web/IMG_8365-400.webp 400w, resources/img/web/IMG_8365-800.webp 800w, resources/img/web/IMG_8365-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Skier on a snowy slope above the Chamonix valley, France">
+                        </picture>
                     </figure>
                 </li>
                 <li>
                     <figure class="meal-photo">
                         <div class="photo-caption">Cliffs of Moher, Ireland</div>
-                        <img src="resources/img/IMG_86262.jpg" alt="cliffs">
+                        <picture>
+                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_86262-400.avif 400w, resources/img/web/IMG_86262-800.avif 800w, resources/img/web/IMG_86262-1280.avif 1280w">
+                            <img src="resources/img/web/IMG_86262-800.webp" sizes="33vw" srcset="resources/img/web/IMG_86262-400.webp 400w, resources/img/web/IMG_86262-800.webp 800w, resources/img/web/IMG_86262-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Cliffs of Moher and a sea stack on the Irish coast">
+                        </picture>
                     </figure>
                 </li>
             </ul>
@@ -216,26 +233,38 @@
                     <ul class="meals-showcase clearfix">
                         <li>
                             <figure class="meal-photo">
-                                <div class="photo-caption">Issyk Kul, Kyrgsztan</div>
-                                <img style ='height: 100%; width: 100%; object-fit: contain' src="resources/img/IMG_2033.jpeg" alt="other">
+                                <div class="photo-caption">Issyk Kul, Kyrgyzstan</div>
+                                <picture>
+                                    <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_2033-400.avif 400w, resources/img/web/IMG_2033-800.avif 800w, resources/img/web/IMG_2033-1280.avif 1280w">
+                                    <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_2033-800.webp" sizes="33vw" srcset="resources/img/web/IMG_2033-400.webp 400w, resources/img/web/IMG_2033-800.webp 800w, resources/img/web/IMG_2033-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Horse grazing beside yurts below the mountains near Issyk Kul, Kyrgyzstan">
+                                </picture>
                             </figure>
                         </li>
                         <li>
                             <figure class="meal-photo">
-                                <div class="photo-caption">Son-Kul Lake, Kyrgsztan</div>
-                                <img  style ='height: 100%; width: 100%; object-fit: contain' src="resources/img/IMG_2102.jpeg" alt="2">
+                                <div class="photo-caption">Son-Kul Lake, Kyrgyzstan</div>
+                                <picture>
+                                    <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_2102-400.avif 400w, resources/img/web/IMG_2102-800.avif 800w, resources/img/web/IMG_2102-1280.avif 1280w">
+                                    <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_2102-800.webp" sizes="33vw" srcset="resources/img/web/IMG_2102-400.webp 400w, resources/img/web/IMG_2102-800.webp 800w, resources/img/web/IMG_2102-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Full moon in a pink sky over the plains at Son-Kul Lake, Kyrgyzstan">
+                                </picture>
                             </figure>
                         </li>
                         <li>
                             <figure class="meal-photo">
-                                <div class="photo-caption">Issyk Kul, Kyrgsztan</div>
-                                <img  style ='height: 100%; width: 100%; object-fit: contain' src="resources/img/IMG_1878.jpeg" alt="fre">
+                                <div class="photo-caption">Issyk Kul, Kyrgyzstan</div>
+                                <picture>
+                                    <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_1878-400.avif 400w, resources/img/web/IMG_1878-800.avif 800w, resources/img/web/IMG_1878-1280.avif 1280w">
+                                    <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_1878-800.webp" sizes="33vw" srcset="resources/img/web/IMG_1878-400.webp 400w, resources/img/web/IMG_1878-800.webp 800w, resources/img/web/IMG_1878-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Yurt under storm clouds with a faint rainbow near Issyk Kul, Kyrgyzstan">
+                                </picture>
                             </figure>
                         </li>
                         <li>
                             <figure class="meal-photo">
-                                <div class="photo-caption">World Nomad Games, Kyrgsztan</div>
-                                <img  style ='height: 100%; width: 100%; object-fit: contain' src="resources/img/IMG_2745.jpeg" alt="fre">
+                                <div class="photo-caption">World Nomad Games, Kyrgyzstan</div>
+                                <picture>
+                                    <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_2745-400.avif 400w, resources/img/web/IMG_2745-800.avif 800w, resources/img/web/IMG_2745-1280.avif 1280w">
+                                    <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_2745-800.webp" sizes="33vw" srcset="resources/img/web/IMG_2745-400.webp 400w, resources/img/web/IMG_2745-800.webp 800w, resources/img/web/IMG_2745-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Riders circling the stadium floor at the World Nomad Games, Kyrgyzstan">
+                                </picture>
                             </figure>
                         </li>
                     </ul>
@@ -253,7 +282,7 @@
                 <div class="row js--wp-3">
                     <div class="col span-1-of-3 box">
                         <div class="center-img">
-                            <img src="resources/img/Pitt.svg.png" alt="Pittsburgh Logo" class="img-resize"/>
+                            <img src="resources/img/web/Pitt-700.webp" alt="University of Pittsburgh logo" class="img-resize" loading="lazy" decoding="async">
                         </div>
                         <div class="city-feature">
                            <strong>University of Pittsburgh | Pittsburgh</strong> <br>
@@ -262,7 +291,7 @@
                     </div>
                     <div class="col span-1-of-3 box">
                         <div class="center-img">
-                            <img src="resources/img/University_of_Michigan_seal.svg" alt="Umich Logo" class="img-resize"/>
+                            <img src="resources/img/web/umich-seal.svg" alt="University of Michigan seal" class="img-resize" loading="lazy" decoding="async">
                         </div>
                         <div class="city-feature">
                            <strong>University of Michigan | Ann Arbor</strong> <br>
@@ -273,7 +302,7 @@
                     <div class="col span-1-of-3 box">
                         <div class="center-img">
                                 <img id="img-switch" src="resources/img/university-of-maryland-1-logo-svg-vector.svg"
-                                alt="UMD Logo" class="img-resize"/>
+                                alt="University of Maryland logo" class="img-resize" loading="lazy" decoding="async" data-dark="resources/img/web/umd-dark-700.webp">
                         </div>
                         <div class="city-feature">
                             <strong>University of Maryland | College Park</strong>
@@ -305,7 +334,7 @@
 
         </section>
 
-        <section class="section-testimonials2">
+        <section class="section-testimonials2 photo-bg photo-lazy">
             <div class="photo-caption">Barcelona, Spain</div>
             <br>
             <br>
@@ -408,25 +437,37 @@
                 <li>
                     <figure class="meal-photo">
                         <div class="photo-caption">Florence, Italy</div>
-                        <img style ='height: 100%; width: 100%; object-fit: contain' src="resources/img/IMG_0128.jpeg" alt="other">
+                        <picture>
+                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_0128-400.avif 400w, resources/img/web/IMG_0128-800.avif 800w, resources/img/web/IMG_0128-1280.avif 1280w">
+                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_0128-800.webp" sizes="33vw" srcset="resources/img/web/IMG_0128-400.webp 400w, resources/img/web/IMG_0128-800.webp 800w, resources/img/web/IMG_0128-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Rooftops of Florence, Italy, under breaking clouds">
+                        </picture>
                     </figure>
                 </li>
                 <li>
                     <figure class="meal-photo">
                         <div class="photo-caption">Arashiyama, Japan</div>
-                        <img  style ='height: 100%; width: 100%; object-fit: contain' src="resources/img/IMG_0179.jpeg" alt="2">
+                        <picture>
+                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_0179-400.avif 400w, resources/img/web/IMG_0179-800.avif 800w, resources/img/web/IMG_0179-1280.avif 1280w">
+                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_0179-800.webp" sizes="33vw" srcset="resources/img/web/IMG_0179-400.webp 400w, resources/img/web/IMG_0179-800.webp 800w, resources/img/web/IMG_0179-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="River winding through misty green mountains in Arashiyama, Japan">
+                        </picture>
                     </figure>
                 </li>
                 <li>
                     <figure class="meal-photo">
                         <div class="photo-caption">Etretat, France</div>
-                        <img  style ='height: 100%; width: 100%; object-fit: contain' src="resources/img/IMG_1529.jpeg" alt="fre">
+                        <picture>
+                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_1529-400.avif 400w, resources/img/web/IMG_1529-800.avif 800w, resources/img/web/IMG_1529-1280.avif 1280w">
+                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_1529-800.webp" sizes="33vw" srcset="resources/img/web/IMG_1529-400.webp 400w, resources/img/web/IMG_1529-800.webp 800w, resources/img/web/IMG_1529-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Pebble beach and white cliff arch at Etretat, France">
+                        </picture>
                     </figure>
                 </li>
                 <li>
                     <figure class="meal-photo">
                         <div class="photo-caption">Uppsala, Sweden</div>
-                        <img  style ='height: 100%; width: 100%; object-fit: contain' src="resources/img/IMG_1361.jpeg" alt="fre">
+                        <picture>
+                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_1361-400.avif 400w, resources/img/web/IMG_1361-800.avif 800w, resources/img/web/IMG_1361-1280.avif 1280w">
+                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_1361-800.webp" sizes="33vw" srcset="resources/img/web/IMG_1361-400.webp 400w, resources/img/web/IMG_1361-800.webp 800w, resources/img/web/IMG_1361-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Path and formal garden with autumn trees in Uppsala, Sweden">
+                        </picture>
                     </figure>
                 </li>
             </ul>
@@ -444,8 +485,10 @@
                 <div class="col span-1-of-3 box">
 
                     <h5>Innovation-Driven Co-Activation Patterns in Python (iCAPy)</h5>
-                    <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/icap.jpg"
-                    alt="Deep Learning">
+                    <picture>
+                        <source type="image/avif" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 31vw, 350px" srcset="resources/img/web/icap-455.avif 455w, resources/img/web/icap-766.avif 766w, resources/img/web/icap-946.avif 946w">
+                        <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/icap-766.webp" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 31vw, 350px" srcset="resources/img/web/icap-455.webp 455w, resources/img/web/icap-766.webp 766w, resources/img/web/icap-946.webp 946w" width="946" height="657" loading="lazy" decoding="async" alt="Brain activity signals and the co-activation pattern maps produced by iCAPy">
+                    </picture>
 
                     <div class="city-feature">
 
@@ -467,8 +510,10 @@
                 <div class="col span-1-of-3 box">
 
                     <h5>Continuous Decoding of Myoelectric Signals using Time Latent Variable Models</h5>
-                    <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/IMG_4832.jpg"
-                    alt="Deep Learning">
+                    <picture>
+                        <source type="image/avif" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 31vw, 350px" srcset="resources/img/web/IMG_4832-402.avif 402w, resources/img/web/IMG_4832-801.avif 801w, resources/img/web/IMG_4832-1200.avif 1200w">
+                        <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_4832-801.webp" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 31vw, 350px" srcset="resources/img/web/IMG_4832-402.webp 402w, resources/img/web/IMG_4832-801.webp 801w, resources/img/web/IMG_4832-1200.webp 1200w" width="1200" height="800" loading="lazy" decoding="async" alt="Forearm fitted with EMG electrodes and wiring for recording muscle signals">
+                    </picture>
 
                     <div class="city-feature">
 
@@ -489,8 +534,10 @@
                 <div class="col span-1-of-3 box">
 
                     <h5>Electrochromic Light Shielding Device</h5>
-                    <img  style='height: 100%; width: 100%; object-fit: contain'
-                 src="resources/img/IMG_1565.jpeg" alt="Team 13">
+                    <picture>
+                        <source type="image/avif" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 31vw, 350px" srcset="resources/img/web/IMG_1565-400.avif 400w, resources/img/web/IMG_1565-800.avif 800w, resources/img/web/IMG_1565-1200.avif 1200w">
+                        <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_1565-800.webp" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 31vw, 350px" srcset="resources/img/web/IMG_1565-400.webp 400w, resources/img/web/IMG_1565-800.webp 800w, resources/img/web/IMG_1565-1200.webp 1200w" width="1200" height="675" loading="lazy" decoding="async" alt="Capstone Team 13 standing with their neonatal incubator prototype">
+                    </picture>
 
                     <div class="city-feature">
                     -	Designed a new electrochromic device for neonatal incubators<br>
@@ -514,7 +561,7 @@
 
         </section>
 
-        <section class="section-testimonials" id="cities">
+        <section class="section-testimonials photo-bg photo-lazy">
             <div class="photo-caption">Madrid, Spain</div>
             <br>
             <br>
@@ -657,7 +704,7 @@
 
         </section>
 
-        <section class="section-testimonials3">
+        <section class="section-testimonials3 photo-bg photo-lazy">
             <div class="photo-caption">Seoul, South Korea</div>
             <br>
             <br>
@@ -697,18 +744,8 @@
                 </p>
             </div>
         </footer>
-          <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
-    <script src="//cdn.jsdelivr.net/respond/1.4.2/respond.min.js"></script>
-    <script src="//cdn.jsdelivr.net/html5shiv/3.7.2/html5shiv.min.js"></script>
-    <script src="//cdn.jsdelivr.net/selectivizr/1.0.3b/selectivizr.min.js"></script>
-    <script src="vendors/js/jquery.waypoints.min.js"></script>
-    <script src="resources/js/script.js"></script>
-
-        <body>
-            <button onclick="topFunction()" id="myBtn"
-                    style="display: none;"> <i class="ion-android-arrow-dropup-circle icon-big"></i>
-            </button>
-        </body>
+        <button id="myBtn" style="display: none;"> <i class="ion-android-arrow-dropup-circle icon-big"></i>
+        </button>
 
     </body>
 

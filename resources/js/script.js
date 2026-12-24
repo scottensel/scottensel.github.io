@@ -1,132 +1,93 @@
-$(document).ready(function() {
+/* scottensel.com - no libraries needed */
+(function () {
+    'use strict';
 
+    var root = document.documentElement;
+    var $ = function (sel) { return document.querySelector(sel); };
+    var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
 
-    /* For the sticky navigation */
-    $('.js--section-features').waypoint(function(direction) {
-        if (direction == "down") {
-            $('nav').addClass('sticky');
-        } else {
-            $('nav').removeClass('sticky');
-        }
-    }, {
-      offset: '60px;'
+    /* Photos further down the page: start loading them before they scroll into view */
+    var photos = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.remove('photo-lazy');
+            photos.unobserve(entry.target);
+        });
+    }, { rootMargin: '150% 0px' });
+    $$('.photo-lazy').forEach(function (el) { photos.observe(el); });
+
+    /* Sticky navigation: on once the hero has scrolled to within 60px of the top */
+    var nav = $('nav');
+    new IntersectionObserver(function (entries) {
+        nav.classList.toggle('sticky', !entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: '-60px 0px 0px 0px' }).observe($('.hero-image'));
+
+    /* Fade a group in when one of its elements reaches the middle of the screen */
+    ['.js--wp-1', '.js--wp-3'].forEach(function (group) {
+        var items = $$(group);
+        var fade = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+            items.forEach(function (el) { el.classList.add('animated'); });
+            fade.disconnect();
+        }, { rootMargin: '1000000px 0px -50% 0px' });
+        items.forEach(function (el) { fade.observe(el); });
     });
 
-
-    /* Scroll on buttons */
-    $('.js--scroll-to-plans').click(function () {
-       $('html, body').animate({scrollTop: $('.js--section-plans').offset().top}, 1000);
+    /* Mobile menu */
+    var menu = $('.js--main-nav');
+    var icon = $('.js--nav-icon i');
+    var slide;
+    $('.js--nav-icon').addEventListener('click', function () {
+        var opening = icon.classList.contains('ion-navicon-round');
+        icon.classList.toggle('ion-navicon-round', !opening);
+        icon.classList.toggle('ion-close-round', opening);
+        if (slide) slide.cancel();
+        menu.classList.add('open');
+        var style = getComputedStyle(menu);
+        var shut = { height: 0, marginTop: 0, marginBottom: 0, overflow: 'hidden' };
+        var full = { height: style.height, marginTop: style.marginTop, marginBottom: style.marginBottom, overflow: 'hidden' };
+        slide = menu.animate(opening ? [shut, full] : [full, shut], { duration: 200, easing: 'ease-in-out' });
+        if (!opening) slide.onfinish = function () { menu.classList.remove('open'); };
     });
 
-    $('.js--scroll-to-start').click(function () {
-       $('html, body').animate({scrollTop: $('.js--section-features').offset().top}, 1000);
+    /* Menu links glide to their section without changing the address */
+    $$('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            var target = document.getElementById(link.getAttribute('href').slice(1));
+            if (!target) return;
+            event.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+        });
     });
 
-
-    /* Navigation scroll */
-    $(function() {
-      $('a[href*=#]:not([href=#])').click(function() {
-        if (location.pathname.replace(/^\//,'') == this.pathname.replace(/^\//,'') && location.hostname == this.hostname) {
-          var target = $(this.hash);
-          target = target.length ? target : $('[name=' + this.hash.slice(1) +']');
-          if (target.length) {
-            $('html,body').animate({
-              scrollTop: target.offset().top
-            }, 1000);
-            return false;
-          }
-        }
-      });
-    });
-
-
-    /* Animations on scroll */
-    $('.js--wp-1').waypoint(function(direction) {
-        $('.js--wp-1').addClass('animated fadeIn');
-    }, {
-        offset: '50%'
-    });
-
-    $('.js--wp-2').waypoint(function(direction) {
-        $('.js--wp-2').addClass('animated fadeInUp');
-    }, {
-        offset: '50%'
-    });
-
-    $('.js--wp-3').waypoint(function(direction) {
-        $('.js--wp-3').addClass('animated fadeIn');
-    }, {
-        offset: '50%'
-    });
-
-    $('.js--wp-4').waypoint(function(direction) {
-        $('.js--wp-4').addClass('animated pulse');
-    }, {
-        offset: '50%'
-    });
-
-
-    /* Mobile navigation */
-    $('.js--nav-icon').click(function() {
-        var nav = $('.js--main-nav');
-        var icon = $('.js--nav-icon i');
-
-        nav.slideToggle(200);
-
-        if (icon.hasClass('ion-navicon-round')) {
-            icon.addClass('ion-close-round');
-            icon.removeClass('ion-navicon-round');
-        } else {
-            icon.addClass('ion-navicon-round');
-            icon.removeClass('ion-close-round');
-        }
-    });
-});
-
-// When the user scrolls down 2000px from the top of the document, show the button
-window.onscroll = function() {scrollFunction()};
-
-function scrollFunction() {
-  if (document.body.scrollTop > 2000 || document.documentElement.scrollTop > 2000) {
-    document.getElementById("myBtn").style.display = "block";
-  } else {
-    document.getElementById("myBtn").style.display = "none";
-  }
-}
-
-// When the user clicks on the button, scroll to the top of the document
-function topFunction() {
-  document.body.scrollTop = 0;
-  document.documentElement.scrollTop = 0;
-}
-
-const toggleSwitch = document.querySelector('.switch input[type="checkbox"]');
-
-function switchTheme(e) {
-    if (e.target.checked) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        $('#img-switch').attr('src','resources/img/university-of-maryland-1-logo-svg-vector.png');
-        localStorage.setItem('theme', 'dark'); //add this
+    /* Back-to-top button, shown after 2000px */
+    var topButton = $('#myBtn');
+    var topShown = false;
+    function updateTopButton() {
+        var show = window.pageYOffset > 2000;
+        if (show === topShown) return;
+        topShown = show;
+        topButton.style.display = show ? 'block' : 'none';
     }
-    else {
-        document.documentElement.setAttribute('data-theme', 'light');
-        $('#img-switch').attr('src','resources/img/university-of-maryland-1-logo-svg-vector.svg');
-        localStorage.setItem('theme', 'light'); //add this
+    window.addEventListener('scroll', updateTopButton, { passive: true });
+    updateTopButton();
+    topButton.addEventListener('click', function () { window.scrollTo(0, 0); });
+
+    /* Dark mode. The saved choice is applied by the short script at the top of index.html */
+    var toggle = $('.switch input');
+    var logo = $('#img-switch');
+    var lightLogo = logo.getAttribute('src');
+    function showTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        logo.src = theme === 'dark' ? logo.getAttribute('data-dark') : lightLogo;
     }
-}
-
-toggleSwitch.addEventListener('change', switchTheme, false);
-
-const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
-
-if (currentTheme) {
-    document.documentElement.setAttribute('data-theme', currentTheme);
-
-    if (currentTheme === 'dark') {
-        toggleSwitch.checked = true;
-        $('#img-switch').attr('src','resources/img/university-of-maryland-1-logo-svg-vector.png');
+    if (root.getAttribute('data-theme') === 'dark') {
+        toggle.checked = true;
+        showTheme('dark');
     }
-}
-
-$("[data-menu-underline-from-center] a").addClass("underline-from-center");
-
+    toggle.addEventListener('change', function () {
+        var theme = toggle.checked ? 'dark' : 'light';
+        showTheme(theme);
+        try { localStorage.setItem('theme', theme); } catch (e) { /* storage turned off */ }
+    });
+}());
