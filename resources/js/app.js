@@ -46,6 +46,27 @@ const strips=$$('[data-strip]').map(el=>{
     step(){const c=[0,1,2,3].filter(n=>n!==s.last&&!s.slots[n].matches(':hover,:focus-visible'));if(c.length)s.pick(s.last=rnd(c))}};
   s.slots.forEach((b,n)=>{const im='<img class="im" alt=""><img class="im" alt="">';b.innerHTML=im+'<span class="nm"></span>';b.onclick=()=>openBox([...new Set([...s.ids,...pool('band')])],n)});
   seeing.observe(el);return s});
+/* phones: swipe through a band forever in either direction. Each frame that leaves one side comes back in on the other */
+const phone=matchMedia('(max-width:700px)');
+strips.forEach(s=>{
+  const {el,slots}=s;let at=0,aim=0,raf=0,d=null,moved=false,idle=0;
+  const step=()=>slots[1].offsetLeft-slots[0].offsetLeft;
+  const lay=()=>{const w=step(),all=w*slots.length,mid=(el.clientWidth-slots[0].offsetWidth)/2;slots.forEach((b,n)=>{const x=((n-at)*w+all/2)%all,q=(x<0?x+all:x)-all/2;b.style.transform=`translateX(${mid+q-(b.offsetLeft)}px)`})};
+  const glide=to=>{aim=to;cancelAnimationFrame(raf);const from=at,t0=performance.now(),ms=calm?1:420;const f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/ms));at=from+(to-from)*(1-(1-u)**3);lay();if(u<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+  const fit=()=>{cancelAnimationFrame(raf);if(phone.matches){at=aim=Math.round(at);lay()}else slots.forEach(b=>b.style.transform='')};
+  el.addEventListener('pointerdown',e=>{moved=false;if(!phone.matches||!e.isPrimary||e.button)return;cancelAnimationFrame(raf);d={x:e.clientX,at,id:e.pointerId,home:aim,px:e.clientX,pt:e.timeStamp,v:0}});
+  el.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x;
+    if(!moved){if(Math.abs(dx)<7)return;moved=true;try{el.setPointerCapture(d.id)}catch{}}
+    const dt=e.timeStamp-d.pt;if(dt>0){d.v=.6*(e.clientX-d.px)/dt+.4*d.v;d.px=e.clientX;d.pt=e.timeStamp}at=d.at-dx/step();lay()});
+  const drop=e=>{if(!d||e.pointerId!==d.id)return;const v=e.timeStamp-d.pt>90?0:d.v,h=d.home;d=null;
+    /* a flick moves on to the next frame, a slow drag settles on the nearest */
+    let to=Math.round(at);if(moved&&Math.abs(v)>.25)to=v<0?Math.max(to,h+1):Math.min(to,h-1);glide(to)};
+  el.addEventListener('pointerup',drop);el.addEventListener('pointercancel',drop);
+  el.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+  el.addEventListener('dragstart',e=>e.preventDefault());
+  el.addEventListener('wheel',e=>{if(!phone.matches||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();cancelAnimationFrame(raf);at+=e.deltaX/step();lay();clearTimeout(idle);idle=setTimeout(()=>glide(Math.round(at)),140)},{passive:false});
+  slots.forEach((b,n)=>b.addEventListener('focus',()=>{if(!phone.matches||!b.matches(':focus-visible'))return;el.scrollLeft=0;const k=slots.length,g=((n-Math.round(at))%k+k)%k;glide(Math.round(at)+(g>k/2?g-k:g))}));
+  new ResizeObserver(fit).observe(el)});
 /* load strips just before they scroll into view */
 const near=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;near.unobserve(e.target);strips.find(s=>s.el===e.target)?.fill();const w=wins.find(w=>w.el===e.target);if(w)w.next()}),{rootMargin:'900px 0px'});
 strips.forEach(s=>near.observe(s.el));wins.forEach(w=>w.id||near.observe(w.el));
@@ -61,6 +82,14 @@ function openBox(l,i){bl=l;bi=i;showBox();box.showModal()}
 const go=d=>{if(!d)return box.close();bi=(bi+d+bl.length)%bl.length;showBox()};
 $$('button',box).forEach(b=>b.onclick=()=>go(+b.dataset.d));
 box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+
+/* back to top: follows along once the opening photo is well behind, and steps over the photo buttons */
+{const up=$('#up'),ctl=wins.map(w=>$('.ctl',w.el));let due=0;
+  const place=()=>{due=0;const H=innerHeight;up.classList.toggle('on',scrollY>H*1.4);
+    const hit=ctl.map(c=>c.getBoundingClientRect()).find(r=>r.top<H-10&&r.bottom>H-78);up.style.setProperty('--lift',hit?Math.max(0,H-10-hit.top)+'px':'0px')};
+  const ask=()=>{due||=requestAnimationFrame(place)};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);place();
+  up.onclick=()=>scrollTo({top:0})}
 
 /* navigation, dark mode, earlier roles */
 const nav=$('#nav'),links=$('#links'),bg=$('#burger');
