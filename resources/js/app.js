@@ -15,14 +15,16 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const seen=new Set();
 const seeing=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)),{rootMargin:'0px'});
 
-/* crossfade between two stacked images once the next has loaded */
+/* crossfade between two stacked images once the next has loaded. A photo's focus, such as "72% 50%", is the part to keep in view when a frame cuts off its sides */
 function fade(box,id,size,done){
   const a=$('img.show',box),b=$$('img',box).find(i=>i!==a);
-  const n=new Image();n.onload=()=>{b.src=n.src;b.alt=PHOTOS[id].alt+(PHOTOS[id].place?', '+PHOTOS[id].place:'');b.setAttribute('aria-hidden','false');b.classList.add('show');if(a){a.classList.remove('show');a.setAttribute('aria-hidden','true')}done?.()};n.src=src(id,size);
+  const n=new Image();n.onload=()=>{b.src=n.src;b.style.objectPosition=PHOTOS[id].focus||'';b.alt=PHOTOS[id].alt+(PHOTOS[id].place?', '+PHOTOS[id].place:'');b.setAttribute('aria-hidden','false');b.classList.add('show');if(a){a.classList.remove('show');a.setAttribute('aria-hidden','true')}done?.()};n.src=src(id,size);
 }
 
 /* full-screen photos */
 const wins=$$('[data-win]').map(el=>{
+  /* the banner behind the game never says where its photo was taken */
+  if(el.dataset.win==='ask'){el.innerHTML='<img alt=""><img alt="">';const w={el,id:null,t:0,next(){const b=busy(),l=pool('banner').filter(id=>!b.has(id)&&PHOTOS[id].w<PHOTOS[id].h*1.8);if(l.length)fade(el,w.id=rnd(l),'l',()=>$$('img',el).forEach(i=>i.alt=''))}};seeing.observe(el);return w}
   if(el.id!=='top')el.innerHTML='<img alt=""><img alt=""><figcaption role="group" aria-label="Photo location"><div class="place"></div><div class="meta"></div></figcaption>';
   const c=document.createElement('div');c.className='ctl';
   c.innerHTML='<button aria-label="Next photo"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 6 6-6 6"/></svg></button><button aria-label="View whole photo"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button>';
@@ -81,11 +83,12 @@ function showBox(){const p=PHOTOS[bl[bi]];const i=$('img',box);i.src=src(p.id,'l
 function openBox(l,i){bl=l;bi=i;showBox();box.showModal()}
 const go=d=>{if(!d)return box.close();bi=(bi+d+bl.length)%bl.length;showBox()};
 $$('button',box).forEach(b=>b.onclick=()=>go(+b.dataset.d));
+window.SITE={openBox,calm};
 box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 
 /* back to top: follows along once the opening photo is well behind, and steps over the photo buttons */
-{const up=$('#up'),ctl=wins.map(w=>$('.ctl',w.el));let due=0;
-  const place=()=>{due=0;const H=innerHeight;up.classList.toggle('on',scrollY>H*1.4);
+{const up=$('#up'),ctl=wins.map(w=>$('.ctl',w.el)).filter(Boolean),form=$('#gset');let due=0;
+  const place=()=>{due=0;const H=innerHeight;const f=form.getBoundingClientRect(),busyForm=f.right>innerWidth-80&&f.top<H-20&&f.bottom>H-70;up.classList.toggle('on',scrollY>H*1.4&&!busyForm);
     const hit=ctl.map(c=>c.getBoundingClientRect()).find(r=>r.top<H-10&&r.bottom>H-78);up.style.setProperty('--lift',hit?Math.max(0,H-10-hit.top)+'px':'0px')};
   const ask=()=>{due||=requestAnimationFrame(place)};
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);place();
