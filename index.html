@@ -133,11 +133,10 @@ figure{margin:0}
 .strip .nm{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;font-weight:600;font-size:16px;line-height:1.3;background:linear-gradient(transparent,rgb(0 0 0/.78))}
 .fan{display:flex;height:clamp(340px,54vw,680px);gap:4px}
 .fan button{flex:1;transition:flex .7s cubic-bezier(.2,.7,.2,1)}
-@media(hover:hover){.fan button:hover{flex:3.200}}.fan button:focus-visible{flex:3.200}
+/* a frame opens just far enough to show more of its photo, and never enlarges it (sizes come from app.js) */
+@media(hover:hover){.strip button:hover{flex:var(--f,1)}.duo .row:has(button:hover){flex:var(--r,1)}}.strip button:focus-visible{flex:var(--f,1)}.duo .row:has(:focus-visible){flex:var(--r,1)}
 .duo{display:flex;height:clamp(420px,58vw,800px);gap:4px}.duo .g{display:flex;gap:4px;flex:2}.duo .col{flex-direction:column}.duo .row{flex:1}
 .duo button,.duo .g{transition:flex .7s cubic-bezier(.2,.7,.2,1)}.duo button{flex:1}
-@media(hover:hover){.duo>button:hover{flex:1.900}.duo .g:has(button:hover){flex:3}.duo .col>button:hover{flex:2.200}.duo .row:has(button:hover){flex:2.200}.duo .row button:hover{flex:2.600}}
-.duo>button:focus-visible{flex:1.900}.duo .g :focus-visible{flex:2.200}
 @media(max-width:700px){.fan,.duo{position:relative;height:66vw;min-height:300px;overflow:hidden;gap:6px;touch-action:pan-y;-webkit-user-select:none;user-select:none}.duo .g{display:contents}.fan button,.duo button{flex:0 0 78vw!important;touch-action:pan-y;will-change:transform}.strip img{pointer-events:none}}
 </style>
 <section class="strip fan" data-strip aria-label="Travel photos"></section>
@@ -374,7 +373,7 @@ dialog{border:0;color:var(--ink);background:var(--bg);padding:0}
 <dialog id="box" aria-label="Photo"><img alt=""><div class="b"><div><strong></strong><span></span></div><button class="ib" data-d="-1" aria-label="Previous photo">←</button><button class="ib" data-d="1" aria-label="Next photo">→</button><button class="ib" data-d="0" aria-label="Close">✕</button></div></dialog>
 <script src="resources/js/map.js?v=41ff4fb4"></script>
 <script src="resources/js/data.js?v=501b915f"></script>
-<script src="resources/js/app.js?v=17f81b69"></script>
+<script src="resources/js/app.js?v=dd749707"></script>
 <script src="resources/js/art.js?v=0d95e08a"></script>
 <script src="resources/js/projects.js?v=caacbe2f"></script>
 <script src="resources/js/spike.js?v=8c297685"></script>

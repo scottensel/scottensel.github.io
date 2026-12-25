@@ -47,6 +47,13 @@ const strips=$$('[data-strip]').map(el=>{
     fill(){s.slots.forEach((_,n)=>s.pick(n))},
     step(){const c=[0,1,2,3].filter(n=>n!==s.last&&!s.slots[n].matches(':hover,:focus-visible'));if(c.length)s.pick(s.last=rnd(c))}};
   s.slots.forEach((b,n)=>{const im='<img class="im" alt=""><img class="im" alt="">';b.innerHTML=im+'<span class="nm"></span>';b.onclick=()=>openBox([...new Set([...s.ids,...pool('band')])],n)});
+  /* how far a frame opens when you point at it: enough to show the whole photo at the size it already has, if there is room */
+  const open=n=>{const p=PHOTOS[s.ids[n]];if(!p)return;const a=Math.min(16/9,p.w/p.h)/* the widest photos are cut to 16:9 in these bands */,b=s.slots[n],H=el.clientHeight,lim=(v,lo,hi)=>Math.max(lo,Math.min(hi,v)),set=(e,k,x,all,rest)=>e.style.setProperty(k,(rest*x/(all-x)).toFixed(3));
+    if(!duo||n===0){const k=duo?2:3,W=el.clientWidth-(duo?4:12);return set(b,'--f',lim(H*a,W/(k+1),W*.62),W,k)}
+    const W=(el.clientWidth-4)*2/3,V=H-4,w0=n===1?W:(W-4)/2,h=lim(w0/a,V/2,V*.72);
+    if(n===1)return set(b,'--f',h,V,1);
+    set(b.parentNode,'--r',h,V,1);set(b,'--f',lim(h*a,w0,w0*1.44),W-4,1)};
+  s.slots.forEach((b,n)=>['pointerenter','focus'].forEach(e=>b.addEventListener(e,()=>open(n))));
   seeing.observe(el);return s});
 /* phones: swipe through a band forever in either direction. Each frame that leaves one side comes back in on the other */
 const phone=matchMedia('(max-width:700px)');
