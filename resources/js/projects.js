@@ -1,0 +1,12 @@
+/* Projects: posters that turn over. All wording comes from the original site. */
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PRO=[
+ {k:'icap',c:'#003594',s:'iCAPy',y:'Feb 2026',n:'Innovation-Driven Co-Activation Patterns in Python (iCAPy)',d:['Translated iCAP toolbox from Matlab to Python','Implemented parallel processing and GPU processing architecture for a 10x speedup per subject analyzed (10 hours to 1 hour)'],l:[['GitHub','https://github.com/scottensel/iCAPy']]},
+ {k:'emg',c:'#242424',s:'Myoelectric decoding',y:'Jan to Apr 2019',n:'Continuous Decoding of Myoelectric Signals using Time Latent Variable Models',d:['Implemented state of the art deep learning architectures to map noisy EMG signals to prosthetic movements','Presented data to support deep learning models are more effective at predicting finger positions than previous decoding efforts'],l:[['GitHub','https://github.com/bakert0/TCN-NODE-Myoelectric-Experiments-Pytorch'],['Report','https://drive.google.com/file/d/17VXTajCmZ0S2DZ0bxnJfj2F_8iVMNwjS/view?usp=sharing'],['Poster','https://drive.google.com/file/d/1hT5mde6kxeZTFX5F1NpVjTZ3htVB2axr/view?usp=sharing']]},
+ {k:'glass',c:'#1f6fc4',s:'Light shielding device',y:'Aug 2016 to May 2017',n:'Electrochromic Light Shielding Device',d:['Designed a new electrochromic device for neonatal incubators','Transparency values range from 50% to 90% based on differing voltages'],l:[['Scroll to Team 13','https://bioe.umd.edu/news/story/bioe-capstone-2017-projects-focus-on-pediatric-care-physical-therapy-pulmonary-tumors-and-more']]}];
+const art=p=>`<div class="art">${ART[p.k]()}</div>`,ul=p=>`<ul>${p.d.map(x=>`<li>${x}</li>`).join('')}</ul>`,ln=p=>`<p class="ln">${p.l.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}</p>`;
+const box=$('#projb');
+box.innerHTML='<div class="post">'+PRO.map(p=>`<article style="--c:${p.c}"><div class="in"><div class="fr">${art(p)}<strong>${p.s}</strong><span>${p.y}</span></div><div class="bk"><h3>${p.n}</h3>${ul(p)}${ln(p)}</div></div><button aria-expanded="false">Turn over</button></article>`).join('')+'</div>';
+  $$('article',box).forEach(a=>{const b=$('button',a),k=$('.bk',a);k.inert=true;const fl=()=>{const o=a.classList.toggle('on');b.setAttribute('aria-expanded',o);b.textContent=o?'Turn back':'Turn over';k.inert=!o};b.onclick=fl;$('.in',a).onclick=e=>{if(!e.target.closest('a'))fl()}})
+}

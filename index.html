@@ -1,752 +1,276 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Scott Ensel Resume">
-
-        <!-- Applies the saved dark/light choice before anything is drawn -->
-        <script>document.documentElement.className='js';try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-
-        <!-- Fetches the hero photo right away, in the size this screen needs (same sizes as in style.css) -->
-        <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 850px)" href="resources/img/web/IMG_9183-1280.avif">
-        <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 851px) and (max-width: 1920px) and (max-resolution: 1.49dppx)" href="resources/img/web/IMG_9183-1920.avif">
-        <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 1921px) and (max-width: 2880px) and (max-resolution: 1.49dppx), (min-width: 851px) and (max-width: 1920px) and (min-resolution: 1.5dppx)" href="resources/img/web/IMG_9183-2880.avif">
-        <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 2881px), (min-width: 1921px) and (min-resolution: 1.5dppx)" href="resources/img/web/IMG_9183-3840.avif">
-
-        <link rel="stylesheet" href="resources/css/style.css">
-        <script src="resources/js/script.js" defer></script>
-        <title>Scott R. Ensel | Neural Engineer</title>
-
-    </head>
-    <body>
-        <header>
-            <div class="hero-image photo-bg">
-            <div class="photo-caption">Lagos, Portugal</div>
-            <nav>
-                <div class="row">
-                    <ul class="main-nav js--main-nav">
-                        <li><a href="#features">About Me</a></li>
-                        <li><a href="#works">Experience</a></li>
-                        <li><a href="#pubs">Publications</a></li>
-                        <li><a href="#cities">Projects</a></li>
-                        <li><a href="resources/docs/Ensel_Scott_CV_.pdf" target="_blank" rel="noopener" class="cv-link">CV</a></li>
-                        <li><a href="#plans">Contact me</a></li>
-                    </ul>
-                    <a class="mobile-nav-icon js--nav-icon"><i class="ion-navicon-round"></i></a>
-                </div>
-            </nav>
-                <div class="hero-text-box">
-                    <h1>Scott Ryan Ensel</h1>
-                    <h4> Come Explore </h4>
-                </div>
-            </div>
-        </header>
-
-        <section class="section-features js--section-features" id="features">
-
-        <div class="switch-wrapper">
-            <i class="ion-ios-sunny-outline icon-medium"></i>
-            <label class="switch">
-                <input type="checkbox">
-                <span class="slider round"></span>
-            </label>
-            <i class="ion-ios-moon-outline icon-medium"></i>
-        </div>
-
-        <div class="row">
-            <h2>About Me </h2>
-        </div>
-            <div class="row">
-
-                <div class="col span-1-of-2">
-                    <figure class="myphoto">
-
-                        <picture>
-                            <source type="image/avif" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 42vw, 480px" srcset="resources/img/web/profile_pic-458.avif 458w, resources/img/web/profile_pic-764.avif 764w, resources/img/web/profile_pic-1222.avif 1222w">
-                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/profile_pic-764.webp" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 42vw, 480px" srcset="resources/img/web/profile_pic-458.webp 458w, resources/img/web/profile_pic-764.webp 764w, resources/img/web/profile_pic-1222.webp 1222w" width="1222" height="1230" loading="lazy" decoding="async" alt="Portrait of Scott Ensel">
-                        </picture>
-
-                    </figure>
-                </div>
-
-                <div class="col span-1-of-2">
-                    <p class="long-copy">
-
-                    Hi, nice to meet you! My name is Scott.<br>
-                    I'm a Research Engineer III at Boston Scientific, where I apply my background in programming and bioengineering to develop the next generation of neuromodulation technologies and advance science for life.<br><br>
-
-                    Before joining Boston Scientific, I completed my PhD and a postdoc in neural engineering at the University of Pittsburgh, where I focused on spinal cord stimulation, deep brain stimulation and fMRI. I bring 8+ years of experience in neuroengineering, clinical trial design, and applied machine learning for neural data. My work bridges advanced signal processing, functional neuroimaging, and neuromodulation techniques to develop therapies for motor recovery in neurological disorders like stroke, spinal cord injury, and spinal muscular atrophy.<br><br>
-
-                    I hope to be at the forefront of artificial intelligence capabilities and to utilize them to make the world a better place for those who are less fortunate. My inspiration for becoming a neural engineer came in 2012, during my senior year of high school, when I watched <a href="https://www.youtube.com/watch?v=_qUPnnROxvY" target="_blank">Nigel Ackland showing off his new prosthetic,</a> the "terminator" arm.<br>
-                    </p>
-                </div>
-            </div>
-
-            <div class="row js--wp-1">
-                <div class="col span-1-of-3 box">
-                    <i class="ion-android-person icon-big"></i>
-                    <h3>My Hobbies</h3>
-                    <p>
-                        - I am obsessed with weightlifting and staying active
-                        <br> 
-                        - I enjoy painting or doing other arts and crafts projects.
-                        <a href="https://imgur.com/a/xQtozTx" target="_blank">Some of my projects</a>
-                    </p>
-                </div>
-                <div class="col span-1-of-3 box">
-                    <i class="ion-quote icon-big"></i>
-                    <h3> Favorite Quotes </h3>
-                    <p>
-                        "Discipline creates freedom" - Jocko Willink<br>
-                        "This is for shaking hands. This is for being human" - Nigel Ackland
-                    </p>
-                </div>
-                <div class="col span-1-of-3 box">
-                    <i class="ion-ios-infinite icon-big"></i>
-                    <h3>Goals</h3>
-                    <p>
-                    - Become fluent in a second language
-                    <br>
-                    -<i class="ion-ios-checkmark icon-small2"></i> <a href="https://www.openpowerlifting.org/u/scottensel" target="_blank">Compete in a powerlifting competition</a>
-                    <br>
-                    - Earn my blue belt in Brazilian jiu-jitsu
-                    </p>
-                </div>
-            </div>
-        </section>
-
-
-
-        <section class="section-meals">
-            <ul class="meals-showcase clearfix">
-                <li>
-                    <figure class="meal-photo">
-                        <div class="photo-caption">Chefchaouen, Morocco</div>
-                        <picture>
-                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_8203-400.avif 400w, resources/img/web/IMG_8203-800.avif 800w, resources/img/web/IMG_8203-1280.avif 1280w">
-                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_8203-800.webp" sizes="33vw" srcset="resources/img/web/IMG_8203-400.webp 400w, resources/img/web/IMG_8203-800.webp 800w, resources/img/web/IMG_8203-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Blue and white houses on a hillside in Chefchaouen, Morocco">
-                        </picture>
-                    </figure>
-                </li>
-                <li>
-                    <figure class="meal-photo">
-                        <div class="photo-caption">Budapest, Hungary</div>
-                        <picture>
-                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_0021-400.avif 400w, resources/img/web/IMG_0021-800.avif 800w, resources/img/web/IMG_0021-1280.avif 1280w">
-                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_0021-800.webp" sizes="33vw" srcset="resources/img/web/IMG_0021-400.webp 400w, resources/img/web/IMG_0021-800.webp 800w, resources/img/web/IMG_0021-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Hungarian Parliament Building in Budapest lit up at night across the Danube">
-                        </picture>
-                    </figure>
-                </li>
-                <li>
-                    <figure class="meal-photo">
-                        <div class="photo-caption">Chamonix, France</div>
-                        <picture>
-                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_8365-400.avif 400w, resources/img/web/IMG_8365-800.avif 800w, resources/img/web/IMG_8365-1280.avif 1280w">
-                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_8365-800.webp" sizes="33vw" srcset="resources/img/web/IMG_8365-400.webp 400w, resources/img/web/IMG_8365-800.webp 800w, resources/img/web/IMG_8365-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Skier on a snowy slope above the Chamonix valley, France">
-                        </picture>
-                    </figure>
-                </li>
-                <li>
-                    <figure class="meal-photo">
-                        <div class="photo-caption">Cliffs of Moher, Ireland</div>
-                        <picture>
-                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_86262-400.avif 400w, resources/img/web/IMG_86262-800.avif 800w, resources/img/web/IMG_86262-1280.avif 1280w">
-                            <img src="resources/img/web/IMG_86262-800.webp" sizes="33vw" srcset="resources/img/web/IMG_86262-400.webp 400w, resources/img/web/IMG_86262-800.webp 800w, resources/img/web/IMG_86262-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Cliffs of Moher and a sea stack on the Irish coast">
-                        </picture>
-                    </figure>
-                </li>
-            </ul>
-
-        </section>
-
-
-        <section class="section-steps" id="works">
-            
-
-            <div class="row">
-                <h2>Experience</h2>
-            </div>
-
-            <div class="row">
-
-            <h5> CAREER</h5>
-                <div class="works-step clearfix">
-                <!--<div>1</div>-->
-                <strong>Boston Scientific | Research Engineer III</strong><br>
-                Valencia, California - September 2026 to Current <br>
-                •   Advancing next generation neuromodulation technology
-                </div>
-
-                <div class="works-step clearfix">
-                <!--<div>1</div>-->
-                <strong>Rehab Neural Engineering Laboratory | Postdoctoral Researcher</strong><br>
-                Pittsburgh, Pennsylvania - October 2025 to September 2026 <br>
-                •   Piloted execution of a clinical trial using deep brain stimulation in three stroke participants to restore speech, swallowing, and movement
-                </div>
-
-                <div class="works-step clearfix">
-                <!--<div>1</div>-->
-                <strong>Rehab Neural Engineering Laboratory | PhD Research</strong><br>
-                Pittsburgh, Pennsylvania - September 2020 to September 2025 <br>
-                •	Piloted design and execution of a first in-human study using spinal cord stimulation to reverse maladaptive motor and neurodegenerative effects in six spinal muscular atrophy (SMA) participants, quantified through kinematics, electrophysiological, and neuroimaging analyses <br>
-                •	Lead and designed imaging data collection pipeline for a pilot clinical trial of spinal cord stimulation in eight participants with stroke to regain motor function of upper limbs<br>
-                •	Created a novel cortico-spinal fMRI sequence for single subject assessment to sense and characterize novel biomarkers of functional brain changes in neurological disorders 
-                </div>
-
-                <div class="works-step clearfix">
-                <!--<div>1</div>-->
-                <strong>Cortical Neural Prosthetics Laboratory | Directed Research </strong><br>
-                Ann Arbor, Michigan - September 2018 to July 2020 <br>
-                •	Implemented a real-time convolutional neural network in PyTorch to decode continuous individual finger positions from non-human primate neural spiking data that achieved a 36% increase in throughput over the ReFIT Kalman Filter <br>   
-                •	Implemented a real-time neural network in PyTorch to classify hand movement and then decode individual finger position from regenerative peripheral nerve interfaces in upper-limb amputees to control a myoelectric prosthetic<br>
-                •	Designed a computer network and built custom computers that integrated into current data collection pipeline to optimize neural network decoder development<br>
-                </div>
-
-                <div class="works-step clearfix">
-                <!--<div>2</div>-->
-                <strong>Terumo Heart, Inc | Optical Engineering Intern</strong><br>
-                Ann Arbor, Michigan - May 2018 to January 2019<br>
-                •	Created a functional pipeline integrating advanced image segmentation techniques to automate testing of OCT and IVUS catheter imaging performance across thirteen metrics
-                </div>
-
-                <div class="works-step clearfix">
-                <strong>Children's National Health System | Research Intern</strong><br>
-                Washington, D.C. - June 2016 to June 2017<br>
-                •	Lead collection and segmentation of radiology data in preparation for multiple research projects that applied machine learning to achieve pediatric surgical innovation 
-                </div>
-
-                <div class="works-step clearfix">
-                <strong>Graduate Student Instructor/Teaching Assistant</strong><br>
-                •	University of Michigan - Fall 2018
-                    <p style="text-indent: 5%">- From the Big Bang to the Milky Way</p>
-                •	University of Maryland - Fall 2016, Fall 2015<br>
-                    <p style="text-indent: 5%">- Computer-Aided Design in Bioengineering<br></p>
-                    <p style="text-indent: 5%">- General Chemistry I Laboratory<br></p>
-                </div>
-
-            </div>
-
-        </section>
-
-                <section class="section-meals">
-                    <ul class="meals-showcase clearfix">
-                        <li>
-                            <figure class="meal-photo">
-                                <div class="photo-caption">Issyk Kul, Kyrgyzstan</div>
-                                <picture>
-                                    <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_2033-400.avif 400w, resources/img/web/IMG_2033-800.avif 800w, resources/img/web/IMG_2033-1280.avif 1280w">
-                                    <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_2033-800.webp" sizes="33vw" srcset="resources/img/web/IMG_2033-400.webp 400w, resources/img/web/IMG_2033-800.webp 800w, resources/img/web/IMG_2033-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Horse grazing beside yurts below the mountains near Issyk Kul, Kyrgyzstan">
-                                </picture>
-                            </figure>
-                        </li>
-                        <li>
-                            <figure class="meal-photo">
-                                <div class="photo-caption">Son-Kul Lake, Kyrgyzstan</div>
-                                <picture>
-                                    <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_2102-400.avif 400w, resources/img/web/IMG_2102-800.avif 800w, resources/img/web/IMG_2102-1280.avif 1280w">
-                                    <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_2102-800.webp" sizes="33vw" srcset="resources/img/web/IMG_2102-400.webp 400w, resources/img/web/IMG_2102-800.webp 800w, resources/img/web/IMG_2102-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Full moon in a pink sky over the plains at Son-Kul Lake, Kyrgyzstan">
-                                </picture>
-                            </figure>
-                        </li>
-                        <li>
-                            <figure class="meal-photo">
-                                <div class="photo-caption">Issyk Kul, Kyrgyzstan</div>
-                                <picture>
-                                    <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_1878-400.avif 400w, resources/img/web/IMG_1878-800.avif 800w, resources/img/web/IMG_1878-1280.avif 1280w">
-                                    <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_1878-800.webp" sizes="33vw" srcset="resources/img/web/IMG_1878-400.webp 400w, resources/img/web/IMG_1878-800.webp 800w, resources/img/web/IMG_1878-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Yurt under storm clouds with a faint rainbow near Issyk Kul, Kyrgyzstan">
-                                </picture>
-                            </figure>
-                        </li>
-                        <li>
-                            <figure class="meal-photo">
-                                <div class="photo-caption">World Nomad Games, Kyrgyzstan</div>
-                                <picture>
-                                    <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_2745-400.avif 400w, resources/img/web/IMG_2745-800.avif 800w, resources/img/web/IMG_2745-1280.avif 1280w">
-                                    <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_2745-800.webp" sizes="33vw" srcset="resources/img/web/IMG_2745-400.webp 400w, resources/img/web/IMG_2745-800.webp 800w, resources/img/web/IMG_2745-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Riders circling the stadium floor at the World Nomad Games, Kyrgyzstan">
-                                </picture>
-                            </figure>
-                        </li>
-                    </ul>
-
-                </section>
-
-        <section class="section-edu">
-            <div class="row">
-                <h2>EDUCATION</h2>
-            </div>
-
-                <!-- <h5> EDUCATION </h5> -->
-            <div class="row">
-
-                <div class="row js--wp-3">
-                    <div class="col span-1-of-3 box">
-                        <div class="center-img">
-                            <img src="resources/img/web/Pitt-700.webp" alt="University of Pittsburgh logo" class="img-resize" loading="lazy" decoding="async">
-                        </div>
-                        <div class="city-feature">
-                           <strong>University of Pittsburgh | Pittsburgh</strong> <br>
-                            PhD - Biomedical Engineering: Neural Engineering<br>Advisor - Dr. Elvira Pirondini<br> September 2020 - September 2025
-                        </div>
-                    </div>
-                    <div class="col span-1-of-3 box">
-                        <div class="center-img">
-                            <img src="resources/img/web/umich-seal.svg" alt="University of Michigan seal" class="img-resize" loading="lazy" decoding="async">
-                        </div>
-                        <div class="city-feature">
-                           <strong>University of Michigan | Ann Arbor</strong> <br>
-                            M.S. - Electrical & Computer Engineering: Signal and Image Processing and Machine Learning<br>
-                            M.S. - Biomedical Engineering: Bioelectrics and Neural Engineering<br>September 2017 - December 2019
-                        </div>
-                    </div>
-                    <div class="col span-1-of-3 box">
-                        <div class="center-img">
-                                <img id="img-switch" src="resources/img/university-of-maryland-1-logo-svg-vector.svg"
-                                alt="University of Maryland logo" class="img-resize" loading="lazy" decoding="async" data-dark="resources/img/web/umd-dark-700.webp">
-                        </div>
-                        <div class="city-feature">
-                            <strong>University of Maryland | College Park</strong>
-                            <br>B.S. - Bioengineering<br>
-                            September 2013 - May 2017
-                        </div>
-                    </div>
-                </div>
-
-
-<!--                 <h5> RELEVANT CLASSES </h5>
-                    <div class="col span-1-of-2">
-                    •	Machine Learning<br>
-                    •	Deep Learning<br>
-                    •	Deep Learning for Computer Vision<br>
-                    •	Optimization for Signal and Image Processing<br>
-                    •	Matrix Methods for Signal Processing, Data Analysis and Machine Learning<br>
-                    </div>
-
-                    <div class="col span-1-of-2">
-                    •	Foundations of AI <br>
-                    •	Neural Engineering<br>
-                    •	Probability and Random Processes<br>
-                    •	Intro to MEMS<br>
-                    •	Human Neuroanatomy<br>
-                    </div> -->
-
-            </div>
-
-        </section>
-
-        <section class="section-testimonials2 photo-bg photo-lazy">
-            <div class="photo-caption">Barcelona, Spain</div>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-        </section> 
-
-
-        <section class="section-pubs" id="pubs">
-            <div class="row">
-            <h2>Publications</h2>
-            </div>
-
-            <div class="row">
-                <h5>Journal</h5>
-                <div class="works-step2 clearfix">
-
-                -Prat-Ortega, G., <strong>Ensel, S.</strong>, Donadio, S. et al.<br>
-                <a href="https://www.nature.com/articles/s41591-024-03484-8" target="_blank"> "First-in-human study of epidural spinal cord stimulation in individuals with spinal muscular atrophy,"</a>
-                <i>Nat Med 31, 1246–1256 (2025).</i> https://doi.org/10.1038/s41591-024-03484-8<br>
-                <br>
-
-                -Christian M Simon, Nicolas Delestrée, Jacqueline Montes, Leonie Sowoidnich, Florian Gerstner, Erick Carranza, Jannik M Buettner, John G Pagiazitis, Genis Prat-Ortega, <strong>Scott Ensel</strong>, Serena Donadio, Vanessa Dreilich, Maria J Carlini, Jose L Garcia, Panagiotis Kratimenos, Wendy K Chung, Charlotte J Sumner, Louis H Weimer, Elvira Pirondini, Marco Capogrosso, Livio Pellizzoni, Darryl C De Vivo, George Z Mentis,<br>
-                <a href="https://academic.oup.com/brain/article-abstract/148/8/2797/8029810" target="_blank"> "Proprioceptive synaptic dysfunction is a key feature in mice and humans with spinal muscular atrophy,"</a>
-                <i>Brain, Volume 148, Issue 8, August 2025, Pages 2797–2811.</i> https://doi.org/10.1093/brain/awaf074<br>
-                <br>
-
-                -<strong>Ensel, S.</strong>, Uhrig, L., Ozkirli, A. et al.<br>
-                <a href="https://www.nature.com/articles/s42003-024-06335-x" target="_blank"> "Transient brain activity dynamics discriminate levels of consciousness during anesthesia,"</a>
-                <i>Commun Biol 7, 716 (2024).</i> https://doi.org/10.1038/s42003-024-06335-x<br>
-                <br>
-
-                -Balaguer, J.-M. et al,<br>
-                <a href="https://www.cell.com/neuron/fulltext/S0896-6273(25)00658-0" target="_blank"> "Neural mechanisms underlying the recovery of voluntary control of motoneurons after paralysis with spinal cord stimulation.,"</a>
-                <i>Neuron (2025).</i> doi:10.1016/j.neuron.2025.08.023<br>
-                <br>
-
-                -Marc P Powell, Nikhil Verma, Erynn Sorensen, Erick Carranza, Amy Boos, Daryl P Fields, Souvik Roy, <strong>Scott Ensel</strong>, Beatrice Barra, Jeffrey Balzer, Jeff Goldsmith, Robert M Friedlander, George F Wittenberg, Lee E Fisher, John W Krakauer, Peter C Gerszten, Elvira Pirondini, Douglas J Weber, Marco Capogrosso<br>
-                <a href="https://www.nature.com/articles/s41591-022-02202-6" target="_blank"> "Epidural stimulation of the cervical spinal cord for post-stroke upper-limb paresis,"</a>
-                <i>Nat Med 29, 689–699 (2023).</i> https://doi.org/10.1038/s41591-022-02202-6<br>
-                <br>
-
-                -Matthew S Willsey, Samuel R Nason-Tomaszewski, <strong>Scott R Ensel</strong>, Hisham Temmar, Matthew J Mender, Joseph T Costello, Parag G Patil, Cynthia A Chestek<br>
-                <a href="https://www.nature.com/articles/s41467-022-34452-w" target="_blank"> "Real-time brain-machine interface in non-human primates achieves high-velocity prosthetic finger movements using a shallow feedforward neural network decoder,"</a>
-                <i>Nat Commun 13, 6899 (2022).</i> https://doi.org/10.1038/s41467-022-34452-w<br>
-                <br>
-
-                -Antonio R Porras, Beatriz Paniagua, <strong>Scott Ensel</strong>, Robert Keating, Gary F Rogers, Andinet Enquobahrie, Marius George Linguraru<br>
-                <a href="https://ieeexplore.ieee.org/abstract/document/8317003" target="_blank"> "Locally Affine Diffeomorphic Surface Registration and Its Application to Surgical Planning of Fronto-Orbital Advancement,"</a>
-                in <i>IEEE Transactions on Medical Imaging</i>, vol. 37, no. 7, pp. 1690-1700, July 2018.
-                doi: 10.1109/TMI.2018.2816402
-
-                </div>
-
-                <h5>Book</h5>
-
-                <div class="works-step2 clearfix">
-                -Liyun Tu, Antonio R Porras, <strong>Scott Ensel</strong>, Deki Tsering, Beatriz Paniagua, Andinet Enquobahrie, Albert Oh, Robert Keating, Gary F Rogers, Marius George Linguraru<br>
-                <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5695698/" target="_blank"> "Intracranial volume quantification from 3D photography,"</a>
-                in <i>Computer Assisted and Robotic Endoscopy and Clinical Image-Based Procedures</i>, Cham, Switzerland:Springer, vol. 10550, pp. 116-123, 2017.<br>
-                </div>
-
-                <h5>Conference</h5>
-
-                <div class="works-step2 clearfix">
-                -Pooneh R Tabrizi, Rawad Obeid, Awais Mansoor, <strong>Scott Ensel</strong>, Juan J Cerrolaza, Anna Penn, Marius George Linguraru<br>
-                <a href="https://ieeexplore.ieee.org/abstract/document/8036789" target="_blank"> "Cranial ultrasound-based prediction of post hemorrhagic hydrocephalus outcome in premature neonates with intraventricular hemorrhage,"</a>
-                <i>2017 39th Annual International Conference of the IEEE Engineering in Medicine and Biology Society </i>(EMBC), Seogwipo, 2017, pp. 169-172. doi: 10.1109/EMBC.2017.8036789<br>
-                <br>
-                -Antonio R Porras, Beatriz Paniagua, Andinet Enquobahrie, <strong>Scott Ensel</strong>, Hina Shah, Robert Keating, Gary F Rogers, Marius George Linguraru<br>
-                <a href="https://link.springer.com/chapter/10.1007/978-3-319-66185-8_54" target="_blank"> "Locally affine diffeomorphic surface registration for planning of metopic craniosynostosis surgery,"</a>
-                In: Descoteaux M., Maier-Hein L., Franz A., Jannin P., Collins D., Duchesne S. (eds) Medical Image Computing and Computer-Assisted Intervention − MICCAI 2017. MICCAI 2017. Lecture Notes in Computer Science, vol 10434. Springer, Cham
-                </div>
-
-            </div>
-
-        </section>
-
-        <section class="section-meals">
-            <ul class="meals-showcase clearfix">
-                <li>
-                    <figure class="meal-photo">
-                        <div class="photo-caption">Florence, Italy</div>
-                        <picture>
-                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_0128-400.avif 400w, resources/img/web/IMG_0128-800.avif 800w, resources/img/web/IMG_0128-1280.avif 1280w">
-                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_0128-800.webp" sizes="33vw" srcset="resources/img/web/IMG_0128-400.webp 400w, resources/img/web/IMG_0128-800.webp 800w, resources/img/web/IMG_0128-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Rooftops of Florence, Italy, under breaking clouds">
-                        </picture>
-                    </figure>
-                </li>
-                <li>
-                    <figure class="meal-photo">
-                        <div class="photo-caption">Arashiyama, Japan</div>
-                        <picture>
-                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_0179-400.avif 400w, resources/img/web/IMG_0179-800.avif 800w, resources/img/web/IMG_0179-1280.avif 1280w">
-                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_0179-800.webp" sizes="33vw" srcset="resources/img/web/IMG_0179-400.webp 400w, resources/img/web/IMG_0179-800.webp 800w, resources/img/web/IMG_0179-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="River winding through misty green mountains in Arashiyama, Japan">
-                        </picture>
-                    </figure>
-                </li>
-                <li>
-                    <figure class="meal-photo">
-                        <div class="photo-caption">Etretat, France</div>
-                        <picture>
-                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_1529-400.avif 400w, resources/img/web/IMG_1529-800.avif 800w, resources/img/web/IMG_1529-1280.avif 1280w">
-                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_1529-800.webp" sizes="33vw" srcset="resources/img/web/IMG_1529-400.webp 400w, resources/img/web/IMG_1529-800.webp 800w, resources/img/web/IMG_1529-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Pebble beach and white cliff arch at Etretat, France">
-                        </picture>
-                    </figure>
-                </li>
-                <li>
-                    <figure class="meal-photo">
-                        <div class="photo-caption">Uppsala, Sweden</div>
-                        <picture>
-                            <source type="image/avif" sizes="33vw" srcset="resources/img/web/IMG_1361-400.avif 400w, resources/img/web/IMG_1361-800.avif 800w, resources/img/web/IMG_1361-1280.avif 1280w">
-                            <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_1361-800.webp" sizes="33vw" srcset="resources/img/web/IMG_1361-400.webp 400w, resources/img/web/IMG_1361-800.webp 800w, resources/img/web/IMG_1361-1280.webp 1280w" width="1280" height="960" loading="lazy" decoding="async" alt="Path and formal garden with autumn trees in Uppsala, Sweden">
-                        </picture>
-                    </figure>
-                </li>
-            </ul>
-
-        </section>
-
-        <section class="section-cities" id="cities">
-            <div class="row">
-                <h2>Projects</h2>
-            </div>
-
-            <div class="row js--wp-3">
-
-
-                <div class="col span-1-of-3 box">
-
-                    <h5>Innovation-Driven Co-Activation Patterns in Python (iCAPy)</h5>
-                    <picture>
-                        <source type="image/avif" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 31vw, 350px" srcset="resources/img/web/icap-455.avif 455w, resources/img/web/icap-766.avif 766w, resources/img/web/icap-946.avif 946w">
-                        <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/icap-766.webp" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 31vw, 350px" srcset="resources/img/web/icap-455.webp 455w, resources/img/web/icap-766.webp 766w, resources/img/web/icap-946.webp 946w" width="946" height="657" loading="lazy" decoding="async" alt="Brain activity signals and the co-activation pattern maps produced by iCAPy">
-                    </picture>
-
-                    <div class="city-feature">
-
-                    -Translated iCAP toolbox from Matlab to Python<br>
-                    -Implemented parallel processing and GPU processing architecture for a 10x speedup per subject analyzed (10 hours -> 1 hour)
-                    </div>
-                    <div class="city-feature">
-                    <br>
-                    February 2026
-                    </div>
-                    <div class="city-feature">
-                        More information available at:<br>
-                        <i class="ion-ios-paperplane icon-small"></i>
-                        <a href="https://github.com/scottensel/iCAPy" target="_blank"> GitHub</a>
-                    </div>
-                </div>
-
-
-                <div class="col span-1-of-3 box">
-
-                    <h5>Continuous Decoding of Myoelectric Signals using Time Latent Variable Models</h5>
-                    <picture>
-                        <source type="image/avif" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 31vw, 350px" srcset="resources/img/web/IMG_4832-402.avif 402w, resources/img/web/IMG_4832-801.avif 801w, resources/img/web/IMG_4832-1200.avif 1200w">
-                        <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_4832-801.webp" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 31vw, 350px" srcset="resources/img/web/IMG_4832-402.webp 402w, resources/img/web/IMG_4832-801.webp 801w, resources/img/web/IMG_4832-1200.webp 1200w" width="1200" height="800" loading="lazy" decoding="async" alt="Forearm fitted with EMG electrodes and wiring for recording muscle signals">
-                    </picture>
-
-                    <div class="city-feature">
-
-                    -Implemented state of the art deep learning architectures to map noisy EMG signals to prosthetic movements<br>
-                    -Presented data to support deep learning models are more effective at predicting finger positions than previous decoding efforts
-                    </div>
-                    <div class="city-feature">
-                    <br>
-                    January 2019 - April 2019
-                    </div>
-                    <div class="city-feature">
-                        More information available at:<br>
-                        <i class="ion-ios-paperplane icon-small"></i>
-                        <a href="https://github.com/bakert0/TCN-NODE-Myoelectric-Experiments-Pytorch" target="_blank"> GitHub</a>, <a href="https://drive.google.com/file/d/17VXTajCmZ0S2DZ0bxnJfj2F_8iVMNwjS/view?usp=sharing" target="_blank"> Report</a> and <a href="https://drive.google.com/file/d/1hT5mde6kxeZTFX5F1NpVjTZ3htVB2axr/view?usp=sharing" target="_blank"> Poster</a>
-                    </div>
-                </div>
-
-                <div class="col span-1-of-3 box">
-
-                    <h5>Electrochromic Light Shielding Device</h5>
-                    <picture>
-                        <source type="image/avif" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 31vw, 350px" srcset="resources/img/web/IMG_1565-400.avif 400w, resources/img/web/IMG_1565-800.avif 800w, resources/img/web/IMG_1565-1200.avif 1200w">
-                        <img style='height: 100%; width: 100%; object-fit: contain' src="resources/img/web/IMG_1565-800.webp" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 31vw, 350px" srcset="resources/img/web/IMG_1565-400.webp 400w, resources/img/web/IMG_1565-800.webp 800w, resources/img/web/IMG_1565-1200.webp 1200w" width="1200" height="675" loading="lazy" decoding="async" alt="Capstone Team 13 standing with their neonatal incubator prototype">
-                    </picture>
-
-                    <div class="city-feature">
-                    -	Designed a new electrochromic device for neonatal incubators<br>
-                    -	Transparency values range from 50% to 90% based on differing voltages
-
-
-                    </div>
-                    <div class="city-feature">
-                    <br>
-                    August 2016 - May 2017
-                    </div>
-                    <div class="city-feature">
-                        More information available at:<br>
-                        <i class="ion-ios-paperplane icon-small"></i>
-                        <a href="https://bioe.umd.edu/news/story/bioe-capstone-2017-projects-focus-on-pediatric-care-physical-therapy-pulmonary-tumors-and-more" target="_blank"> Scroll to Team 13</a>
-                    </div>
-                </div>
-
-
-            </div>
-
-        </section>
-
-        <section class="section-testimonials photo-bg photo-lazy">
-            <div class="photo-caption">Madrid, Spain</div>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <!-- cds 
-            <div class="row">
-                <h2>SKILLS</h2>
-            </div>
-            <div class="row">
-                <div class="col span-1-of-2">
-                    Python
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <br>
-                    <br>
-                    Matlab
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <br>
-                    <br>
-                    Julia
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small-gray"></i>
-                    <br>
-                    <br>
-                    R
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small-gray"></i>
-                    <br>
-                    <br>
-                    C++
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small-gray"></i>
-                    <i class="ion-ios-flame icon-small-gray"></i>
-                    <br>
-                    <br>
-
-                </div>
-
-                <div class="col span-1-of-2">
-                    Image and Signal Processing
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <br>
-                    <br>
-                    Machine Learning
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small-gray"></i>
-                    <br>
-                    <br>
-                    Deep Learning
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small-gray"></i>
-                    <br>
-                    <br>
-                    Computer Vision
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small"></i>
-                    <i class="ion-ios-flame icon-small-gray"></i>
-                    <br>
-                    <br>
-                </div>
-            </div>
-        -->
-        </section> 
-
-
-        <section class="section-form" id="plans">
-            <div class="row">
-                <h2>I'm happy to hear from you - Find me on:</h2>
-            </div>
-            <div class="row js--wp-1">
-                <div class="col span-1-of-4 box">
-                    <p class="try_center">LinkedIn<a href="https://www.linkedin.com/in/scottensel/" target="_blank"><i class="ion-social-linkedin icon-big"></i></a></p>
-                </div>
-                <div class="col span-1-of-4 box">
-                  <p class="try_center">GitHub<a href="https://github.com/scottensel" target="_blank"><i class="ion-social-github icon-big"></i></a></p>
-                </div>
-                <div class="col span-1-of-4 box">
-                    <p class="try_center">Google Scholar<a href="https://scholar.google.com/citations?user=1iXaodIAAAAJ&hl=en" target="_blank"><i class="ion-social-google icon-big"></i></a></p>
-                </div>
-                <div class="col span-1-of-4 box">
-                    <p class="try_center">scott DOT ensel AT gmail DOT com<a
-                    href="mailto:scott.ensel@gmail.com"><i class="ion-email icon-big"></i></a></p>
-                </div>
-            </div>
-
-        </section>
-
-        <section class="section-testimonials3 photo-bg photo-lazy">
-            <div class="photo-caption">Seoul, South Korea</div>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-        </section> 
-
-
-        <footer>
-            <div class="row">
-                <p>
-                    This webpage was created using HTML5 and CSS3.<br>
-                    All photos used were taken by me <br>
-                    Website still under construction <br>
-                </p>
-                <p>
-                    All rights reserved to Scott Ryan Ensel. <br>Built in the city of Ann Arbor, Michigan, January 2019.
-                </p>
-            </div>
-        </footer>
-        <button id="myBtn" style="display: none;"> <i class="ion-android-arrow-dropup-circle icon-big"></i>
-        </button>
-
-    </body>
-
-</html>
+<html lang="en" data-mode="light">
+
+<head>
+<meta charset="utf-8">
+<title>Scott R. Ensel | Neural Engineer</title>
+<meta name="description" content="Scott Ensel, neural engineer. Experience, publications, projects and travel photos.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* saved light or dark choice, before anything draws */try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.mode="dark"}catch{}</script>
+<script src="photos.js"></script>
+<script>/* choose the opening photo before anything draws, and start loading it */
+{const S=SITE_PHOTOS,l=S.spots.banner,id=l[Math.floor(Math.random()*l.length)];window.HERO=S.photos.find(p=>p.id===id);const k=document.createElement('link');k.rel='preload';k.as='image';k.href=`photos/${HERO.id}-l.webp`;k.fetchPriority='high';document.head.append(k)}</script>
+<link rel="preload" as="font" type="font/woff2" href="resources/fonts/dm-sans.woff2" crossorigin>
+<style>
+@font-face{font-family:"DM Sans";font-weight:100 1000;font-display:swap;src:url(resources/fonts/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(resources/fonts/plex-mono-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(resources/fonts/plex-mono-500.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#fff;--soft:#f4f4f4;--ink:#000;--mute:#313131;--line:#d9d9d9;--foot:#333;--hover:#73b0ff;--ac:#003594;--lab:#003594;
+--head:"DM Sans",Arial,sans-serif;--body:"DM Sans",Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace;--hw:650;--hs:-.035em}
+:root[data-mode=dark]{color-scheme:dark;--bg:#313131;--soft:#242424;--ink:#d8d7d7;--mute:#bababa;--line:#4b4b4b;--foot:#171717;--hover:#ae02dd;--ac:#7550a6;--lab:#d8d7d7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+h1,h2,.place{font-family:var(--head);font-weight:var(--hw);letter-spacing:var(--hs);line-height:1.02;word-spacing:.07em;margin:0;text-wrap:balance}
+h2{font-size:calc(clamp(38px,5.4vw,64px))}
+h3{font-size:22px;line-height:1.25;letter-spacing:-.015em;margin:0;font-weight:650}
+h2::after{content:"";display:block;width:100px;height:3px;background:var(--ac);margin-top:20px}
+p{margin:0}a{color:var(--lab);text-decoration-color:var(--ac);text-underline-offset:4px}a:hover{color:var(--hover)}img{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:auto;padding:clamp(64px,9vw,128px) max(5vw,20px)}
+.mono{font:500 14px/1.5 var(--mono);color:var(--lab)}
+.cap{font:400 13px/1.45 var(--mono);color:var(--mute)}
+.lk{background:none;border:0;padding:10px 0;min-height:44px;color:var(--lab);font-weight:600}.lk:hover{color:var(--hover)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:26px;padding:0 max(3vw,20px);height:68px;color:#fff;transition:background .3s,color .3s}
+nav.on{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+nav a{color:inherit;text-decoration:none;font-size:15px;font-weight:550}nav .links a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+nav .me{display:flex;align-items:center;gap:11px;font-weight:650;font-size:19px;letter-spacing:-.02em;margin-right:auto}
+nav svg{display:block}nav .links{display:flex;gap:26px}
+.ib{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:50%}
+#mode{flex:none;width:62px;height:34px;border-radius:34px;border:0;background:#ccc;padding:4px;position:relative;transition:background .4s;box-shadow:0 0 0 1px rgb(0 0 0/.12)}
+#mode::before{content:"";position:absolute;inset:-6px 0}
+#mode span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .4s cubic-bezier(.3,1.500,.6,1);box-shadow:0 1px 3px rgb(0 0 0/.35)}
+#mode svg{grid-area:1/1;transition:opacity .3s,transform .5s}#mode .moon{opacity:0;transform:rotate(-120deg) scale(.4)}
+#mode[aria-checked=true]{background:#7550a6}#mode[aria-checked=true] span{transform:translateX(28px)}#mode[aria-checked=true] .sun{opacity:0;transform:rotate(120deg) scale(.4)}#mode[aria-checked=true] .moon{opacity:1;transform:none}
+body,nav,section{transition:background-color .4s,color .4s}
+#burger{display:none}
+#logo{flex:none;transition:transform .4s cubic-bezier(.3,1.600,.6,1);transform-origin:50% 80%}.me:hover #logo{transform:rotate(-7deg) scale(1.060)}
+@media(max-width:900px){#burger{display:grid}nav{gap:6px}nav .links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg);color:var(--ink);flex-direction:column;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line)}nav .links.open{display:flex}nav .links a{padding:12px 0;font-size:19px}}
+.win{position:relative;height:92vh;height:92svh;min-height:480px;overflow:hidden;background:#333;color:#fff;isolation:isolate}
+.win img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;opacity:0;transition:opacity 1.6s;z-index:-2}
+.win img.show{opacity:1}
+.win::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(0 0 0/.45),transparent 24%,transparent 52%,rgb(0 0 0/.72))}
+.win figcaption{position:absolute;left:max(5vw,20px);right:130px;bottom:clamp(28px,5vw,56px)}
+.win .place{font-size:calc(clamp(36px,6vw,76px))}
+.win .meta{font:400 14px/1.5 var(--mono);margin-top:12px}
+.win .ctl{position:absolute;right:max(3vw,14px);bottom:clamp(20px,4vw,46px);display:flex;gap:6px}
+.win .ctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgb(255 255 255/.7);background:rgb(0 0 0/.45);color:#fff;display:grid;place-items:center}
+figure{margin:0}
+#top{height:100vh;height:100svh}
+#top .id{position:absolute;left:max(5vw,20px);right:20px;bottom:clamp(120px,19vh,190px)}
+#top h1{font-size:calc(clamp(52px,10.4vw,150px));line-height:.94}
+#top .id p{font-size:clamp(18px,2vw,24px);margin-top:18px}
+#top .id a{color:#fff;white-space:nowrap;font-weight:600;text-decoration:none;display:inline-block;padding:6px 0 5px;border-bottom:5px solid #fff}
+#top canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}@media(max-width:600px){#top #fire{display:table;margin-top:4px}}#about:focus{outline:none}
+#top .place{font:500 15px/1.4 var(--body);letter-spacing:0;text-transform:none}#top .meta{margin-top:2px}
+#top::after{background:linear-gradient(180deg,rgb(0 0 0/.5),transparent 26%,transparent 38%,rgb(0 0 0/.74))}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.win img{animation:drift linear both;animation-timeline:view()}@keyframes drift{from{transform:translateY(-6%)}to{transform:translateY(6%)}}}}
+</style>
+<nav id="nav" aria-label="Main">
+  <a class="me" href="#top" aria-label="Scott Ensel, back to top"><svg id="logo" width="46" height="41" viewBox="18 30 164 146" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M100 94C116 94 122 80 130 62C138 44 156 36 164 48C171 59 160 74 156 86C153 96 158 102 164 110C180 132 172 160 150 162C130 163 124 146 120 136C116 126 110 124 100 124C90 124 84 126 80 136C76 146 70 163 50 162C28 160 20 132 36 110C42 102 47 96 44 86C40 74 29 59 36 48C44 36 62 44 70 62C78 80 84 94 100 94Z" stroke-width="8.5"/><path d="M100 109H100.100" stroke-width="11"/></svg>Scott Ensel</a>
+  <div class="links" id="links"><a href="#about">About me</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="resources/docs/Ensel_Scott_CV_.pdf">CV</a><a href="#contact">Contact me</a></div>
+  <button id="mode" role="switch" aria-checked="false" aria-label="Dark mode"><span><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b56a00" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500" fill="#f5b52e"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100"/></svg><svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="#7550a6" aria-hidden="true"><path d="M20.500 14.500A9 9 0 1 1 9.500 3.500a7.200 7.200 0 0 0 11 11z"/></svg></span></button>
+  <button class="ib" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg width="24" height="24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+</nav>
+
+<header class="win" id="top" data-win><img class="show" alt=""><img alt="">
+  <div class="id"><h1>Scott Ryan Ensel</h1><p>Neural engineer. <a id="fire" href="#about">Fire a synapse or two</a></p></div>
+  <figcaption role="group" aria-label="Photo location"><div class="place"></div><div class="meta"></div></figcaption>
+</header>
+<script>{const t=document.getElementById('top'),i=t.querySelector('img');i.src=`photos/${HERO.id}-l.webp`;i.alt=HERO.alt+', '+HERO.place;t.querySelector('.place').textContent=HERO.place;t.querySelector('.meta').textContent=[HERO.at,HERO.year||''].filter(Boolean).join(' · ')}</script>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+.about .me2{position:relative}.about .me2 img{width:100%;aspect-ratio:4/4.6;object-fit:cover}
+.bio p{margin-top:20px;color:var(--mute)}.bio .lead{font-size:clamp(21px,2.1vw,27px);line-height:1.4;color:var(--ink);margin-top:28px;letter-spacing:-.01em}
+.life{margin-top:clamp(56px,8vw,112px)}
+.say{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,10fr);gap:0 clamp(24px,4vw,56px)}
+.say>*{border-top:1px solid var(--line);padding:clamp(26px,3.400vw,44px) 0}.say h3{font-size:20px;color:var(--lab);border-top:4px solid var(--ac);padding-top:clamp(23px,3.200vw,41px)}
+.say .c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3.500vw,52px)}.say .c.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.say blockquote,.say .big{margin:0;font:500 clamp(20px,1.750vw,23px)/1.3 var(--head);letter-spacing:-.012em;text-wrap:balance}
+.say cite,.say .sub{display:block;font:400 15px/1.55 var(--body);letter-spacing:0;word-spacing:0;color:var(--mute);margin-top:6px}
+.say .st{display:flex;align-items:center;gap:8px}.say .st svg{color:var(--ac);flex:none}
+@media(max-width:860px){.say{grid-template-columns:minmax(0,1fr)}.say h3{padding-bottom:0}.say h3+*{border:0;padding-top:16px}.say .c,.say .c.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about .me2{max-width:340px}}
+</style>
+<section id="about"><div class="wrap">
+  <div class="about">
+    <div class="me2"><img src="resources/img/profile_pic-764.webp" alt="Portrait of Scott Ensel" width="764" height="769"></div>
+    <div class="bio"><h2>About me</h2>
+      <p class="lead">Hi, nice to meet you! My name is Scott. I'm a Research Engineer III at Boston Scientific, where I apply my background in programming and bioengineering to develop the next generation of neuromodulation technologies and advance science for life.</p>
+      <p>Before joining Boston Scientific, I completed my PhD and a postdoc in neural engineering at the University of Pittsburgh, where I focused on spinal cord stimulation, deep brain stimulation and fMRI. I bring 8+ years of experience in neuroengineering, clinical trial design, and applied machine learning for neural data. My work bridges advanced signal processing, functional neuroimaging, and neuromodulation techniques to develop therapies for motor recovery in neurological disorders like stroke, spinal cord injury, and spinal muscular atrophy.</p>
+      <p>I hope to be at the forefront of artificial intelligence capabilities and to utilize them to make the world a better place for those who are less fortunate. My inspiration for becoming a neural engineer came in 2012, during my senior year of high school, when I watched <a href="https://www.youtube.com/watch?v=_qUPnnROxvY">Nigel Ackland showing off his new prosthetic</a>, the "terminator" arm.</p>
+    </div>
+  </div>
+  <div class="life say">
+    <h3>My hobbies</h3><div class="c">
+      <div><p class="big">Lifting things.</p><p class="sub">Powerlifting and hiking</p></div>
+      <div><p class="big">Sometimes make things by hand.</p><p class="sub">Painting, arts and crafts. <a href="https://imgur.com/a/xQtozTx">some of my attempts</a></p></div>
+      <div><p class="big">Sightseeing enjoyer.</p><p class="sub">iPhone class photographer</p></div></div>
+    <h3>Favorite quotes</h3><div class="c two">
+      <blockquote>"This is for shaking hands. This is for being human"<cite>Nigel Ackland</cite></blockquote>
+      <blockquote>"Discipline creates freedom"<cite>Jocko Willink</cite></blockquote></div>
+    <h3>Goals</h3><div class="c">
+      <div><p class="big">Compete in powerlifting.</p><p class="sub st"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="m5.500 10.500 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2"/></svg><a href="https://www.openpowerlifting.org/u/scottensel">Done, see my results</a></p></div>
+      <div><p class="big">Speak a second language.</p><p class="sub st"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>In progress</p></div>
+      <div><p class="big">Earn a jiu‑jitsu blue belt.</p><p class="sub st"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Maybe one day</p></div></div>
+  </div>
+</div></section>
+
+<style>
+.strip button{position:relative;display:block;padding:0;border:0;background:#333;overflow:hidden;text-align:left;color:#fff}
+.strip .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.400s}
+.strip .im.show{opacity:1}
+.strip .nm{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;font-weight:600;font-size:16px;line-height:1.3;background:linear-gradient(transparent,rgb(0 0 0/.78))}
+.fan{display:flex;height:clamp(340px,54vw,680px);gap:4px}
+.fan button{flex:1;transition:flex .7s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.fan button:hover{flex:3.200}}.fan button:focus-visible{flex:3.200}
+.duo{display:flex;height:clamp(420px,58vw,800px);gap:4px}.duo .g{display:flex;gap:4px;flex:2}.duo .col{flex-direction:column}.duo .row{flex:1}
+.duo button,.duo .g{transition:flex .7s cubic-bezier(.2,.7,.2,1)}.duo button{flex:1}
+@media(hover:hover){.duo>button:hover{flex:1.900}.duo .g:has(button:hover){flex:3}.duo .col>button:hover{flex:2.200}.duo .row:has(button:hover){flex:2.200}.duo .row button:hover{flex:2.600}}
+.duo>button:focus-visible{flex:1.900}.duo .g :focus-visible{flex:2.200}
+@media(max-width:700px){.fan,.duo{height:66vw;min-height:300px;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding:0 20px;scrollbar-width:none}.duo .g{display:contents}.fan button,.duo button{flex:0 0 78vw!important;scroll-snap-align:center}}
+</style>
+<section class="strip fan" data-strip aria-label="Travel photos"></section>
+
+<style>
+.sec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px)}
+@media(max-width:860px){.sec{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;margin:0;padding:0 0 0 38px;position:relative}
+.tl li{position:relative;padding-bottom:48px}
+.tl>li{list-style:none}.tl li::before{content:"";position:absolute;left:-38px;top:3px;width:17px;height:17px;border-radius:50%;border:3px solid var(--ac);background:var(--bg);z-index:1}
+.tl li::after{content:"";position:absolute;left:-30.500px;top:20px;bottom:-4px;width:2px;background:var(--line)}
+.tl li.now::before{background:var(--ac);box-shadow:0 0 0 7px color-mix(in srgb,var(--ac) 20%,transparent)}
+.tl li.now::after{background:linear-gradient(var(--ac),var(--line))}
+.tl.end li:last-child::after{display:none}
+.tl h3{font:var(--hw) calc(29px)/1.12 var(--head);letter-spacing:var(--hs);margin-top:7px}
+.tl .role{font-weight:600;font-size:18px;margin-top:4px}.tl .wh{color:var(--mute);font-size:16px}
+.tl ul{margin:12px 0 0;padding-left:18px;color:var(--mute)}.tl ul li{padding:0 0 8px}.tl ul li::before,.tl ul li::after{display:none}
+.tl .now h3{font-size:calc(38px)}
+.more{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--ac);border-radius:999px;background:none;color:var(--lab);font-weight:600;padding:9px 20px;min-height:46px}
+.more:hover{background:var(--ac);color:#fff}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .75s cubic-bezier(.3,.7,.2,1);margin-left:-38px}
+.fold>ol{overflow:hidden;visibility:hidden;transition:visibility .75s;padding-left:38px}
+.fold li{opacity:0;transform:translateY(-14px);transition:opacity .5s,transform .5s}.fold li li{opacity:1;transform:none}
+.fold.open{grid-template-rows:1fr}.fold.open>ol{visibility:visible}.fold.open li{opacity:1;transform:none}.fold.open li:nth-child(2){transition-delay:.1s}.fold.open li:nth-child(3){transition-delay:.2s}.fold.open li:nth-child(4){transition-delay:.3s}
+#olderb{position:relative;display:block;width:100%;text-align:left;border:0;background:none;padding:0 0 4px;color:var(--ink)}
+#olderb i{position:absolute;left:-46px;top:-3px;width:34px;height:34px;border-radius:50%;border:2px solid var(--ac);background:var(--bg);color:var(--lab);display:grid;place-items:center;z-index:1;transition:background .3s,color .3s}
+#olderb:hover i{background:var(--ac);color:#fff}#olderb i svg path:last-child{transition:transform .5s;transform-origin:8px 8px}#olderb[aria-expanded=true] i svg path:last-child{transform:rotate(90deg)}
+#olderb b{display:block;font-size:18px;font-weight:650;line-height:1.5}#olderb span{display:block;color:var(--mute);font-size:16px}
+</style>
+<section id="experience" style="background:var(--soft)"><div class="wrap sec">
+  <h2>Experience</h2>
+  <div>
+  <ol class="tl">
+    <li class="now"><div class="mono">Sep 2026 to now</div><h3>Boston Scientific</h3><div class="role">Research Engineer III</div><div class="wh">Valencia, California</div><ul><li>Advancing next generation neuromodulation technology</li></ul></li>
+    <li><div class="mono">Oct 2025 to Sep 2026</div><h3>Rehab Neural Engineering Laboratory</h3><div class="role">Postdoctoral Researcher</div><div class="wh">Pittsburgh, Pennsylvania</div><ul><li>Piloted execution of a clinical trial using deep brain stimulation in three stroke participants to restore speech, swallowing, and movement</li></ul></li>
+    <li><div class="mono">Sep 2020 to Sep 2025</div><h3>Rehab Neural Engineering Laboratory</h3><div class="role">PhD Research</div><div class="wh">Pittsburgh, Pennsylvania</div><ul><li>Piloted design and execution of a first in-human study using spinal cord stimulation to reverse maladaptive motor and neurodegenerative effects in six spinal muscular atrophy (SMA) participants, quantified through kinematics, electrophysiological, and neuroimaging analyses</li><li>Led and designed the imaging data collection pipeline for a pilot clinical trial of spinal cord stimulation in eight participants with stroke to regain motor function of upper limbs</li><li>Created a novel cortico-spinal fMRI sequence for single subject assessment to sense and characterize novel biomarkers of functional brain changes in neurological disorders</li></ul></li>
+  </ol>
+  <div class="tl"><div class="fold" id="older"><ol class="tl">
+    <li><div class="mono">Sep 2018 to Jul 2020</div><h3>Cortical Neural Prosthetics Laboratory</h3><div class="role">Directed Research</div><div class="wh">Ann Arbor, Michigan</div><ul><li>Implemented a real-time convolutional neural network in PyTorch to decode continuous individual finger positions from non-human primate neural spiking data that achieved a 36% increase in throughput over the ReFIT Kalman Filter</li><li>Implemented a real-time neural network in PyTorch to classify hand movement and then decode individual finger position from regenerative peripheral nerve interfaces in upper-limb amputees to control a myoelectric prosthetic</li><li>Designed a computer network and built custom computers that integrated into current data collection pipeline to optimize neural network decoder development</li></ul></li>
+    <li><div class="mono">May 2018 to Jan 2019</div><h3>Terumo Heart, Inc</h3><div class="role">Optical Engineering Intern</div><div class="wh">Ann Arbor, Michigan</div><ul><li>Created a functional pipeline integrating advanced image segmentation techniques to automate testing of OCT and IVUS catheter imaging performance across thirteen metrics</li></ul></li>
+    <li><div class="mono">Jun 2016 to Jun 2017</div><h3>Children's National Health System</h3><div class="role">Research Intern</div><div class="wh">Washington, D.C.</div><ul><li>Led collection and segmentation of radiology data in preparation for multiple research projects that applied machine learning to achieve pediatric surgical innovation</li></ul></li>
+    <li><div class="mono">2015 to 2018</div><h3>Teaching Assistant</h3><div class="role">University of Michigan and University of Maryland</div><ul><li>University of Michigan, Fall 2018: From the Big Bang to the Milky Way</li><li>University of Maryland, Fall 2016 and Fall 2015: Computer-Aided Design in Bioengineering; General Chemistry I Laboratory</li></ul></li>
+  </ol></div>
+  <button id="olderb" aria-expanded="false" aria-controls="older"><i><svg width="16" height="16" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M2 8h12"/><path d="M8 2v12"/></svg></i><b>Four earlier roles, 2015 to 2020</b><span>Cortical Neural Prosthetics Lab, Terumo Heart, Children's National, Teaching Assistant</span></button></div>
+  </div>
+</div></section>
+
+<section class="strip duo" data-strip aria-label="Travel photos"></section>
+
+<style>
+#edub{margin-top:clamp(32px,4vw,52px)}
+.trip{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:center}.trip svg{width:100%;height:auto;overflow:visible}
+.trip .st{fill:var(--soft);stroke:var(--line);stroke-width:1.400;transition:fill .5s}.trip .rt{fill:none;stroke:var(--ink);stroke-width:4.200;stroke-linecap:round;stroke-dasharray:1 11}
+.trip .car{fill:var(--ink)}.trip .pin{cursor:pointer}.trip .pin circle{stroke:var(--bg);stroke-width:4}.trip .pin text{font:650 23px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.trip ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;height:clamp(500px,46vw,590px)}
+.trip li{flex:1;border-top:1px solid var(--line);overflow:hidden;transition:flex .7s cubic-bezier(.2,.7,.2,1)}.trip li.on{flex:2.100}
+.trip li button{display:flex;align-items:center;gap:22px;width:100%;height:100%;border:0;background:none;text-align:left;padding:10px 0;color:var(--ink)}
+.trip li img{flex:none;width:88px;height:88px;object-fit:contain;opacity:.75;transition:width .7s cubic-bezier(.2,.7,.2,1),height .7s cubic-bezier(.2,.7,.2,1),opacity .4s}.trip li.on img{width:138px;height:138px;opacity:1}
+.trip strong{display:block;font-size:21px;line-height:1.2;letter-spacing:-.02em;transition:font-size .5s;margin-top:2px}.trip li.on strong{font-size:27px}
+.trip .d{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1),opacity .5s;color:var(--mute);font-size:16px;line-height:1.45}.trip .d>span{overflow:hidden}.trip .d>span::before{content:"";display:block;height:8px}.trip li.on .d{grid-template-rows:1fr;opacity:1}
+@media(max-width:520px){.trip .pin text{font-size:34px;stroke-width:8px}.trip .rt{stroke-width:6;stroke-dasharray:1 15}.trip ol{height:600px}.trip li button{gap:16px}.trip li img{width:72px;height:72px}.trip li.on img{width:92px;height:92px}.trip li.on strong{font-size:23px}.trip .d{font-size:15px}}
+@media(max-width:860px){.trip{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div id="edub"></div>
+</div></section>
+
+<section class="win" data-win aria-label="Photo"></section>
+
+<style>
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:32px 0 18px}
+.srch{flex:1 1 300px;position:relative}.srch svg{position:absolute;left:18px;top:16px;color:var(--mute)}
+.srch input{width:100%;height:52px;border:1.500px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px var(--body);padding:0 16px 0 50px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:1.500px solid var(--line);border-radius:999px;background:var(--bg);padding:8px 16px;min-height:44px;font-size:15px;font-weight:550}
+.chips button span{color:var(--mute);font:400 13px var(--mono);margin-left:6px}
+.chips [aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}.chips [aria-pressed=true] span{color:inherit}
+.papers{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.papers>li{border-bottom:1px solid var(--line);display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 20px;padding:28px 0}
+.papers .mono{padding-top:7px}
+.papers h3{font:600 calc(clamp(20px,2vw,25px))/1.2 var(--head);letter-spacing:calc(var(--hs)*.6);text-transform:none;text-wrap:balance}
+.papers .jr{margin-top:10px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.papers .jr b{font-weight:650}
+.papers .rl{background:var(--ac);color:#fff;border-radius:6px;padding:2px 9px;font-weight:600;font-size:14px}
+.papers .act{display:flex;gap:4px 24px;flex-wrap:wrap;margin-top:4px}.papers .act a{padding:10px 0;font-weight:600;text-decoration:none}.papers .act button{padding:10px 0}
+@media(max-width:600px){.papers>li{grid-template-columns:minmax(0,1fr)}.papers .mono{padding:0 0 6px}}
+</style>
+<section id="publications"><div class="wrap">
+  <h2>Publications</h2>
+  <div class="tools"><label class="srch"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6.500"/><path d="m13.500 13.500 5 5"/></svg><input id="q" type="search" placeholder="Search by topic, journal or year" aria-label="Search publications"></label>
+  <a href="https://scholar.google.com/citations?user=1iXaodIAAAAJ&hl=en" style="font-weight:600">Google Scholar</a></div>
+  <div class="chips" id="areas" role="group" aria-label="Research area"></div>
+  <ul class="papers" id="papers"></ul>
+  <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:28px"><button class="more" id="allp" aria-expanded="false"><span>Show all</span></button><span class="cap" id="pc" aria-live="polite"></span></div>
+</div></section>
+
+<section class="strip fan" data-strip aria-label="Travel photos"></section>
+
+<style>
+#projb{margin-top:clamp(36px,5vw,60px)}.pj ul{margin:0;padding-left:18px;font-size:16px;line-height:1.5}.pj li+li{margin-top:5px}.pj .ln{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600}.pj .ln a{padding:6px 0}.pj h3{text-wrap:balance}.art svg{display:block;width:100%;height:100%}
+@media(prefers-reduced-motion:no-preference){.nets g{animation:net 6s infinite}.nets g:nth-child(2){animation-delay:-2s}.nets g:nth-child(3){animation-delay:-4s}@keyframes net{0%,100%{opacity:.12}30%,55%{opacity:.88}}.tn{animation:tint 7s infinite alternate ease-in-out}@keyframes tint{from{opacity:.1}to{opacity:.5}}.wv{stroke-dasharray:240;animation:wv 3.500s infinite linear}@keyframes wv{from{stroke-dashoffset:240}60%,to{stroke-dashoffset:0}}}
+.nets g{opacity:.6}
+.post{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.600vw,34px)}.post article{perspective:1400px;text-align:center}.post .in{position:relative;aspect-ratio:3/4.300;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.8,.3,1);cursor:pointer;text-align:left}.post .on .in{transform:rotateY(180deg)}.post .fr,.post .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--c);color:#fff;padding:26px;box-shadow:0 12px 28px rgb(0 0 0/.22)}.post .fr{display:flex;flex-direction:column}.post .fr .art{flex:1;min-height:0}.post .fr strong{font:650 clamp(28px,3.300vw,46px)/1 var(--head);letter-spacing:-.04em;margin-top:14px;min-height:2em;display:flex;align-items:flex-end}.post .fr span{font:400 14px var(--mono);margin-top:10px}.post .bk{transform:rotateY(180deg);background:#fff;color:#000;border-top:14px solid var(--c);overflow:auto}.post .bk h3{margin-bottom:14px}.post .bk .ln a{color:#003594}.post button{margin-top:14px;border:0;background:none;font-weight:600;color:var(--lab);min-height:44px;padding:8px 16px}
+@media(max-width:860px){.post{grid-template-columns:minmax(0,1fr);max-width:400px;margin-inline:auto}}
+</style>
+<section id="projects" style="background:var(--soft)"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="pj" id="projb"></div>
+</div></section>
+
+<section class="win" data-win aria-label="Photo"></section>
+
+<style>
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,60px);border-top:1px solid var(--line)}
+.ways a{padding:26px 16px 26px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:650;font-size:21px}.ways a span{display:block;font:400 15px/1.5 var(--body);color:var(--mute);margin-top:4px;overflow-wrap:anywhere}.ways a:hover{color:var(--ac)}
+@media(max-width:860px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.ways{grid-template-columns:minmax(0,1fr)}.ways a{padding:18px 0}}
+footer{background:var(--foot);color:#bababa;font-size:15px}footer div{max-width:1240px;margin:auto;padding:36px max(5vw,20px) 36px;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
+</style>
+<section id="contact"><div class="wrap">
+  <h2>I'm happy to hear from you</h2>
+  <div class="ways"><a href="mailto:scott.ensel@gmail.com">Email<span>scott.ensel@gmail.com</span></a><a href="https://www.linkedin.com/in/scottensel/">LinkedIn<span>scottensel</span></a><a href="https://github.com/scottensel">GitHub<span>scottensel</span></a><a href="https://scholar.google.com/citations?user=1iXaodIAAAAJ&hl=en">Google Scholar<span>Scott Ensel</span></a></div>
+</div></section>
+
+<section class="win" data-win aria-label="Photo"></section>
+<footer><div><span>All photos were taken by me.</span><span>All rights reserved to Scott Ryan Ensel.</span><span>Built in the city of Ann Arbor, Michigan, January 2019.</span></div></footer>
+
+<style>
+dialog{border:0;color:var(--ink);background:var(--bg);padding:0}
+#box{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#171717;color:#fff}
+#box img{width:100%;height:calc(100% - 92px);object-fit:contain}#box .b{height:92px;display:flex;align-items:center;gap:8px;padding:0 20px}#box .b div{margin-right:auto}#box strong{display:block;font-size:19px}#box span{font:400 14px var(--mono);color:#bababa}
+#box button{color:#fff}
+</style>
+<dialog id="box" aria-label="Photo"><img alt=""><div class="b"><div><strong></strong><span></span></div><button class="ib" data-d="-1" aria-label="Previous photo">←</button><button class="ib" data-d="1" aria-label="Next photo">→</button><button class="ib" data-d="0" aria-label="Close">✕</button></div></dialog>
+<script src="resources/js/map.js"></script>
+<script src="resources/js/data.js"></script>
+<script src="resources/js/app.js"></script>
+<script src="resources/js/art.js"></script>
+<script src="resources/js/projects.js"></script>
+<script src="resources/js/spike.js"></script>
+</body></html>
