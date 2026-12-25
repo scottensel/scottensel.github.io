@@ -13,7 +13,7 @@ const arc=(a,b,n=60)=>{const v=p=>[Math.cos(p.lat*R)*Math.cos(p.lng*R),Math.cos(
   return Array.from({length:n+1},(_,i)=>{const t=i/n,s=Math.sin((1-t)*w)/Math.sin(w),u=Math.sin(t*w)/Math.sin(w),c=p.map((k,j)=>k*s+q[j]*u);return{lat:Math.atan2(c[2],Math.hypot(c[0],c[1]))/R,lng:Math.atan2(c[1],c[0])/R}})};
 
 let geo=null,wait=null;
-const load=()=>wait??=new Promise((ok,no)=>{if(window.WORLD)return ok(geo=prep(WORLD));const s=document.createElement('script');s.src=here+'world.js';s.onload=()=>ok(geo=prep(WORLD));s.onerror=()=>{wait=null;s.remove();no(new Error('The map could not be loaded'))};document.head.append(s)});
+const load=()=>wait??=new Promise((ok,no)=>{if(window.WORLD)return ok(geo=prep(WORLD));const s=document.createElement('script');s.src=here+'world.js?v=ed9a5f15';s.onload=()=>ok(geo=prep(WORLD));s.onerror=()=>{wait=null;s.remove();no(new Error('The map could not be loaded'))};document.head.append(s)});
 function prep({tf:[[kx,ky],[tx,ty]],arcs,c,l,s,p}){
   const A=arcs.map(a=>{let x=0,y=0;const o=new Float64Array(a.length*2);a.forEach(([dx,dy],i)=>{x+=dx;y+=dy;o[i*2]=mx(x*kx+tx);o[i*2+1]=my(y*ky+ty)});return o});
   const used=new Set();
